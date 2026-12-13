@@ -24,8 +24,8 @@
   "skills": [],
   "url": "https://news.yahoo.co.jp/expert/articles/b67d8864bdaf89c43e76a82f547248458f09d344",
   "source": "Yahoo!ニュース エキスパート",
-  "note": "報道では『近く開く会議で示す』。発表されたら日付と内容を公式資料で更新する。",
-  "verifiedAt": "2026-12-13",
+  "note": "報道では『近く開く会議で示す』。2026年12月14日時点で内閣官房・厚労省の公式資料に29卒分は見つからず未確認（直近の公表は27卒分＝令和7年12月26日付）。発表されたら公式資料で更新する。",
+  "verifiedAt": "2026-12-14",
   "addedAt": "2026-12-13"
  },
  {
@@ -167,8 +167,8 @@
   ],
   "url": "https://gaishishukatsu.com/archives/231545",
   "source": "外資就活ドットコム",
-  "note": "27・28卒の傾向からの推定。2026年10〜12月から募集情報が出始めている。個別のコミュニティは『コミュニティ』タブ参照。",
-  "verifiedAt": "2026-12-13",
+  "note": "27・28卒の傾向からの推定。2026年10〜12月から募集情報が出始めている。個別のコミュニティは『コミュニティ』タブ参照。 2026-12-14確認：外資就活アカデミア9期生の募集案内は28卒対象で、29卒向けの案内はまだ見つからない。",
+  "verifiedAt": "2026-12-14",
   "addedAt": "2026-12-13"
  },
  {
@@ -700,7 +700,7 @@
   ],
   "url": "",
   "source": "",
-  "note": "要確認：技術系インターンは修士1年の5〜7月に募集が集中するのが例年の傾向。各社の29卒向け日程は収集で更新する。 参考（28卒向け・三菱重工の公式サイトで確認）：技術系サマーインターンは2026年8〜9月に5〜10日間、応募締切は2026年6月16日（大学生・大学院生）。ウィンターは2026年11月30日〜2027年2月に5〜10日間。29卒向けの日程は未公開（2026-12時点）。",
+  "note": "要確認：技術系インターンは修士1年の5〜7月に募集が集中するのが例年の傾向。各社の29卒向け日程は収集で更新する。 参考（28卒向け・三菱重工の公式サイトで確認）：技術系サマーインターンは2026年8〜9月に5〜10日間、応募締切は2026年6月16日（大学生・大学院生）。ウィンターは2026年11月30日〜2027年2月に5〜10日間。29卒向けの日程は未公開（2026-12時点）。 2026-12-14追記：IHI・NEC・SUBARU・三菱電機・川崎重工・JAXAも29卒向けは未公開。28卒向けは夏の締切が6月（NEC 6/22、三菱重工 6/16）で、IHIは冬の仕事体験（2026年12月）の締切が9月末。",
   "verifiedAt": "2026-12-14",
   "addedAt": "2026-12-14"
  },
@@ -765,5 +765,127 @@
   "note": "28卒向けの実績（締切2026年6月16日、実習は8〜9月）からの推定。29卒向けの正式日程は公式ページで要確認。",
   "verifiedAt": "2026-12-14",
   "addedAt": "2026-12-14"
+ },
+ {
+  "kind": "intern",
+  "skills": [
+   "research",
+   "selfanalysis"
+  ],
+  "start": "2027-08",
+  "status": "estimated",
+  "url": "https://jpn.nec.com/recruit/newgraduate/internship/index.html",
+  "source": "NEC 採用サイト（検索結果で確認。ページ本体は未取得）",
+  "note": "28卒向けの実績（実習2026年8/24〜9/4、応募締切2026年6/22）からの推定。研究インターン（有償・修士1年等対象）は別枠で、2026年度は4〜6月に実施。29卒向けの日程は公式ページで要確認。",
+  "verifiedAt": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "id": "nec-intern-29-watch",
+  "title": "NEC 職場受入れ型インターン（29卒向けは未公開）",
+  "org": "NEC",
+  "industries": [
+   "heavy"
+  ]
+ },
+ {
+  "kind": "intern",
+  "skills": [
+   "research",
+   "selfanalysis"
+  ],
+  "start": "2027-12",
+  "status": "estimated",
+  "url": "https://job.rikunabi.com/job_descriptions/4c8eedb9de7dce23/",
+  "source": "リクナビ掲載ページ（検索結果で確認。28卒向け）",
+  "note": "28卒向けは冬の仕事体験が2026年12月に5〜10日間（締切2026年9/30）。航空エンジン・宇宙・原子力などの研究開発・設計・生産が対象。29卒向けは2027年の同時期と推定。IHI公式ページは未確認。",
+  "verifiedAt": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "id": "ihi-intern-29-watch",
+  "title": "IHI 仕事体験・インターン（29卒向けは未公開）",
+  "org": "IHI",
+  "industries": [
+   "heavy"
+  ]
+ },
+ {
+  "kind": "intern",
+  "skills": [
+   "research",
+   "selfanalysis"
+  ],
+  "start": "2027-08",
+  "status": "estimated",
+  "url": "https://www.mitsubishielectric.co.jp/saiyo/intern/index.html",
+  "source": "三菱電機 採用サイト（検索結果で確認。ページ本体は未取得）",
+  "note": "公式の技術系ページは古い年度の表記が残っており、日程は未公開。デザイン系は2026年8/4〜7と9/1〜4に実施（学部3年以上・院生）。29卒向けは2027年夏と推定。要確認。",
+  "verifiedAt": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "id": "mel-intern-29-watch",
+  "title": "三菱電機 技術系インターン（29卒向けは未公開）",
+  "org": "三菱電機",
+  "industries": [
+   "heavy"
+  ]
+ },
+ {
+  "kind": "intern",
+  "skills": [
+   "research",
+   "selfanalysis"
+  ],
+  "start": "2027-09",
+  "status": "estimated",
+  "url": "https://www.subaru.co.jp/recruit/guide/pdf/subaru_2weeks_internship_course.pdf",
+  "source": "SUBARU 採用サイト（検索結果で確認。PDF本体は未取得）",
+  "note": "2026年度夏季は2weeksコース（有給、AI開発コースは東京）が9月初旬から。5日間コースは2026年9/8〜9/12の計画。29卒向けは2027年夏〜秋と推定。要確認。",
+  "verifiedAt": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "id": "subaru-intern-29-watch",
+  "title": "SUBARU 2weeksインターン（29卒向けは未公開）",
+  "org": "SUBARU",
+  "industries": [
+   "heavy"
+  ]
+ },
+ {
+  "kind": "intern",
+  "skills": [
+   "research",
+   "groupdisc",
+   "selfanalysis"
+  ],
+  "start": "2027-08",
+  "status": "estimated",
+  "url": "",
+  "source": "",
+  "note": "募集ページは27卒・28卒向けの表示（検索結果）。技術系は3days・5days・2weekなど複数コースがあり、選考にES・GDがあるとの体験記（27卒）。29卒向けは未公開。公式ページは未確認。",
+  "verifiedAt": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "id": "kawasaki-intern-29-watch",
+  "title": "川崎重工 技術系インターン（29卒向けは未公開）",
+  "org": "川崎重工業",
+  "industries": [
+   "heavy"
+  ]
+ },
+ {
+  "kind": "intern",
+  "skills": [
+   "research",
+   "selfanalysis"
+  ],
+  "start": "2027-08",
+  "status": "estimated",
+  "url": "https://gaishishukatsu.com/recruiting_info/archives/97014",
+  "source": "外資就活ドットコム（28卒向けの掲載。公式は未確認）",
+  "note": "28卒向けは2026年8/28に筑波宇宙センターで開催、ES締切7/30（就活サイトの情報）。29卒向けは2027年の同時期と推定。別件で、文部科学省が日本人宇宙飛行士候補者の募集を2027年4月ごろに予定（新卒採用とは別）。",
+  "verifiedAt": "2026-12-14",
+  "addedAt": "2026-12-14",
+  "id": "jaxa-1day-29-watch",
+  "title": "JAXA 1day仕事体験（29卒向けは未公開）",
+  "org": "宇宙航空研究開発機構（JAXA）",
+  "industries": [
+   "heavy",
+   "gov"
+  ]
  }
 ]
