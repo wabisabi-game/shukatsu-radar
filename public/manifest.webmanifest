@@ -1,0 +1,10 @@
+{
+  "name": "就活レーダー",
+  "short_name": "就活レーダー",
+  "start_url": "./#today",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ff4a1c",
+  "lang": "ja",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

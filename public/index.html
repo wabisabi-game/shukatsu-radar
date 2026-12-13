@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>就活レーダー</title>
+<meta name="description" content="29卒の就活日程・選抜コミュニティ・必要スキル・奨学金の締切を一つのカレンダーで追う自分専用アプリ。">
+<meta name="theme-color" content="#ff4a1c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&family=Noto+Sans+JP:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#today">就活レーダー</a>
+  <span id="sync" class="sync">読み込み中</span>
+</header>
+<nav class="tabs scroll" id="tabs" aria-label="画面"></nav>
+<main id="view"><p class="loading">データを読み込んでいます…</p></main>
+<dialog id="detail" aria-labelledby="d-title"><div id="d-body"></div></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

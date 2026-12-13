@@ -1,0 +1,406 @@
+import * as L from './logic.js';
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const https = u => (/^https:\/\/[^\s"<>]+$/.test(u || '') ? u : '');
+const FILES = ['profile', 'events', 'communities', 'skills', 'scholarships', 'watchlist', 'changelog', 'meta'];
+const LS = 'shukatsu-radar-state';
+const D = {};
+const blank = () => ({ status: {}, notes: {}, skill: {}, profile: { grade: '', gpa: '', pref: '' }, lastSeen: null, custom: [] });
+let S = { rev: 0, data: blank(), dirty: false };
+let sync = 'local';
+const UI = { month: null, ind: new Set(), kind: new Set(), showDone: false, showNo: false };
+
+const T = () => L.todayStr();
+const TD = () => L.first(T());
+const all = () => [...D.events, ...S.data.custom];
+const find = id => all().find(e => e.id === id);
+const indName = i => L.INDUSTRIES[i] || i;
+
+/* ---------- 保存と同期 ---------- */
+function persist() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} }
+function merge(server = {}, local = {}) {
+  const s = { ...blank(), ...server }, l = { ...blank(), ...local };
+  const ids = new Set(l.custom.map(c => c.id));
+  return {
+    status: { ...s.status, ...l.status }, notes: { ...s.notes, ...l.notes }, skill: { ...s.skill, ...l.skill },
+    profile: { ...s.profile, ...l.profile },
+    lastSeen: [s.lastSeen, l.lastSeen].filter(Boolean).sort().pop() || null,
+    custom: [...s.custom.filter(c => !ids.has(c.id)), ...l.custom]
+  };
+}
+function setSync(v) {
+  sync = v;
+  const el = $('#sync');
+  el.textContent = v === 'remote' ? 'PC・スマホ同期中' : v === 'error' ? '同期できていません' : 'この端末だけに保存';
+  el.className = 'sync ' + (v === 'remote' ? 'ok' : v === 'error' ? 'err' : '');
+}
+async function pull() {
+  try {
+    const r = await fetch('api/state', { cache: 'no-store' });
+    if (!r.ok || !(r.headers.get('content-type') || '').includes('json')) return null;
+    return await r.json();
+  } catch { return null; }
+}
+async function initState() {
+  try { const l = JSON.parse(localStorage.getItem(LS) || 'null'); if (l?.data) S = { rev: l.rev || 0, data: { ...blank(), ...l.data }, dirty: !!l.dirty }; } catch {}
+  const j = await pull();
+  if (!j) return setSync('local');
+  setSync('remote');
+  if (S.dirty) { S = { rev: j.rev, data: merge(j.data, S.data), dirty: true }; push(); }
+  else S = { rev: j.rev, data: { ...blank(), ...j.data }, dirty: false };
+  persist();
+}
+let timer;
+function save() {
+  S.dirty = true; persist();
+  clearTimeout(timer); timer = setTimeout(push, 700);
+}
+async function push(retry = true) {
+  if (sync === 'local') return;
+  try {
+    const r = await fetch('api/state', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ rev: S.rev, data: S.data }) });
+    if (r.ok) { const j = await r.json(); S.rev = j.rev; S.dirty = false; persist(); setSync('remote'); }
+    else if (r.status === 409 && retry) { const cur = await r.json(); S.rev = cur.rev; S.data = merge(cur.data, S.data); persist(); return push(false); }
+    else setSync('error');
+  } catch { setSync('error'); }
+}
+document.addEventListener('visibilitychange', async () => {
+  if (document.visibilityState !== 'visible' || sync === 'local') return;
+  if (S.dirty) return push();
+  const j = await pull();
+  if (j && j.rev !== S.rev && !$('#detail').open) { S = { rev: j.rev, data: { ...blank(), ...j.data }, dirty: false }; persist(); setSync('remote'); render(); }
+});
+
+/* ---------- 部品 ---------- */
+const badge = s => `<span class="st st-${esc(s)}">${esc(L.STATUS[s] || s)}</span>`;
+const tags = list => (list?.length ? list.map(indName).join('・') : '全業界');
+const mineChip = k => (S.data.status[k] && S.data.status[k] !== 'todo' ? `<span class="mine">${esc(L.MINE[S.data.status[k]])}</span>` : '');
+function row(e, t = T()) {
+  const x = L.timing(e, t);
+  const a = L.actionDate(e);
+  const dl = L.parts(e.deadline);
+  return `<li class="row" data-open="${esc(e.id)}" tabindex="0">
+    <div class="when">${esc(L.fmtShort(dl ? e.deadline : (e.start || e.end)))}<small>${dl ? '締切' : L.isDay(e.start) ? L.fmt(e.start).slice(-3) : '目安'}</small></div>
+    <div><div class="ttl">${esc(e.title)}</div>
+      <div class="meta"><span>${esc(L.KINDS[e.kind] || '')}</span><span>${esc(tags(e.industries))}</span>${badge(e.status)}${mineChip(e.id)}</div></div>
+    <div class="left ${x.phase}">${a ? esc(L.leftLabel(x)) : ''}</div></li>`;
+}
+const rows = (list, empty) => (list.length ? `<ul class="rows">${list.map(e => row(e)).join('')}</ul>` : `<p class="empty">${esc(empty)}</p>`);
+const statusSelect = (key, label = '自分の状況') => `<label class="f">${label}<select data-status="${esc(key)}">${Object.entries(L.MINE).map(([k, v]) => `<option value="${k}" ${(S.data.status[key] || 'todo') === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>`;
+const link = (u, t = '出典を開く') => (https(u) ? `<a href="${esc(https(u))}" target="_blank" rel="noopener">${esc(t)}</a>` : '');
+
+/* ---------- 今やること ---------- */
+const PHASES = [
+  { l: '準備', s: '2026-12', e: '2027-02', d: '自己分析・選抜コミュニティ' },
+  { l: 'サマー', s: '2027-03', e: '2027-08', d: 'ES・Webテスト・インターン' },
+  { l: '秋冬・早期選考', s: '2027-09', e: '2028-02', d: '外資の内定・商社の早期' },
+  { l: '本選考', s: '2028-03', e: '2028-06', d: '日系の選考' },
+  { l: '内定〜卒業', s: '2028-07', e: '2029-03', d: '' }
+];
+function phaseBar() {
+  const a = L.first(PHASES[0].s), b = L.last(PHASES.at(-1).e), tot = L.days(a, b), td = TD();
+  const pct = d => Math.max(0, Math.min(100, (L.days(a, d) / tot) * 100));
+  return `<div class="phase" aria-label="2026年12月から2029年3月までの段階"><div class="bar">${PHASES.map(p => {
+    const s = L.first(p.s), e = L.last(p.e), cls = td > e ? 'done' : td >= s ? 'now' : '';
+    return `<div class="seg ${cls}" style="width:${pct(e) - pct(s) + 0.0001}%">${esc(p.l)}<span>${esc(p.d)}</span></div>`;
+  }).join('')}</div><div class="pin" style="left:calc(16px + (100% - 32px) * ${pct(td) / 100})"></div></div>`;
+}
+function vToday() {
+  const t = T(), td = TD(), ev = all();
+  const sel = D.events.find(e => e.id === 'jp-selection-open');
+  const left = sel ? L.days(td, L.first(sel.start)) : null;
+  const act = L.actionable(ev, t, S.data.status, 30);
+  const plan = L.skillPlan(D.skills, ev, t).filter(p => p.state === 'late' || p.state === 'now');
+  const news = D.changelog.filter(c => !S.data.lastSeen || c.date > S.data.lastSeen).slice(-5).reverse();
+  const cov = L.coverage(D.watchlist, ev).flatMap(g => g.companies);
+  const miss = cov.filter(c => !c.hits.length).length;
+  const stale = L.days(L.first(D.meta.lastRun), td);
+  const sch = D.scholarships.map(s => ({ s, x: L.scholarshipTiming(s, t), el: L.eligibility(s, S.data.profile, t) }))
+    .filter(o => o.x.phase !== 'past' && o.el.state !== 'no' && !L.settled(S.data.status['s:' + o.s.id]))
+    .sort((a, b) => L.last(a.s.applyEnd || a.s.applyStart) - L.last(b.s.applyEnd || b.s.applyStart)).slice(0, 3);
+  return `<section class="hero">
+    <div><h1>日系大手の本選考開始まで</h1>
+      <span class="big">${left ?? '—'}<small>日</small></span>
+      <p>新ルール案では2028年3月に始まります（報道段階で、正式決定はまだ）。外資・ITのサマー選考はその1年前、2027年春に始まります。</p></div>
+    ${phaseBar()}
+  </section>
+  <div class="grid2">
+    <section class="sec"><div class="head"><h2>30日以内に動くこと</h2><span class="count">${act.length}</span></div>
+      ${rows(act.map(x => x.e), '30日以内に動く予定はありません。')}</section>
+    <section class="sec"><div class="head"><h2>今から始めるスキル</h2><span class="count">${plan.length}</span></div>
+      ${plan.length ? `<ul class="rows">${plan.map(p => `<li class="row" data-go="skills" tabindex="0">
+        <div class="when">${esc(L.fmtShort(L.ymd(p.startBy)))}<small>始める日</small></div>
+        <div><div class="ttl">${esc(p.skill.name)}</div><div class="meta"><span>${esc(L.fmt(L.ymd(p.need)))}の「${esc(p.next.title)}」に必要</span></div></div>
+        <div class="left urgent">${p.state === 'late' ? `${-p.lead}日遅れ` : `あと${p.lead}日`}</div></li>`).join('')}</ul>` : '<p class="empty">今すぐ始めるべきスキルはありません。</p>'}
+    </section>
+    <section class="sec"><div class="head"><h2>新着</h2>${news.length ? '<button class="btn sm" data-act="seen">既読にする</button>' : ''}</div>
+      ${news.length ? `<ul class="rows">${news.map(c => `<li class="row" data-go="coverage" tabindex="0"><div class="when">${esc(L.fmtShort(c.date))}<small>収集</small></div><div><div class="ttl">${esc(c.summary)}</div><div class="meta">追加 ${c.added?.length || 0}件・更新 ${c.updated?.length || 0}件</div></div><div></div></li>`).join('')}</ul>` : '<p class="empty">前回見てから新しい情報はありません。</p>'}
+    </section>
+    <section class="sec"><div class="head"><h2>奨学金の締切</h2></div>
+      ${sch.length ? `<ul class="rows">${sch.map(o => `<li class="row" data-go="scholarships" tabindex="0"><div class="when">${esc(L.fmtShort(o.s.applyEnd || o.s.applyStart))}<small>${L.isDay(o.s.applyEnd) ? '締切' : '目安'}</small></div><div><div class="ttl">${esc(o.s.name)}</div><div class="meta"><span>${esc(o.s.type)}・${esc(o.s.amount)}</span>${badge(o.s.status)}</div></div><div class="left ${o.x.phase}">${esc(L.leftLabel(o.x))}</div></li>`).join('')}</ul>` : '<p class="empty">対象になりそうな奨学金の締切はありません。</p>'}
+    </section>
+  </div>
+  <section class="sec"><div class="head"><h2>漏れチェック</h2><a href="#coverage">詳しく見る</a></div>
+    <p>ウォッチしている ${cov.length}社のうち、<b class="miss">${miss}社</b>はまだ企業別の29卒向け情報がありません。最後の自動収集は ${esc(L.fmt(D.meta.lastRun))}${stale > 8 ? `<b class="miss">（${stale}日前。収集が止まっているかもしれません）</b>` : `（${stale}日前）`}。</p>
+  </section>`;
+}
+
+/* ---------- カレンダー ---------- */
+const filtered = ev => ev.filter(e =>
+  (!UI.ind.size || !e.industries?.length || e.industries.some(i => UI.ind.has(i))) &&
+  (!UI.kind.size || UI.kind.has(e.kind)) &&
+  (UI.showDone || !L.settled(S.data.status[e.id])));
+const chips = (map, set, name) => `<div class="chips" role="group" aria-label="${name}">${Object.entries(map).map(([k, v]) => `<button class="chip" data-chip="${name}" data-k="${k}" aria-pressed="${set.has(k)}">${v}</button>`).join('')}</div>`;
+function vCal() {
+  const td = TD();
+  const [y, m] = UI.month || [td.getFullYear(), td.getMonth() + 1];
+  UI.month = [y, m];
+  const ev = filtered(all());
+  const days = L.monthGrid(y, m);
+  const list = L.inMonth(ev, y, m).sort(L.byAction);
+  const ind = Object.fromEntries(D.profile.industries.map(i => [i, indName(i)]));
+  return `<div class="bar-ctl">
+      <button class="btn sm" data-act="prev" aria-label="前の月">‹</button><span class="mon">${y}.${String(m).padStart(2, '0')}</span><button class="btn sm" data-act="next" aria-label="次の月">›</button>
+      <button class="btn sm" data-act="thismonth">今月</button>
+      <button class="btn sm" data-act="ics">カレンダーアプリ用に書き出す（.ics）</button>
+    </div>
+    ${chips(ind, UI.ind, 'ind')}${chips(L.KINDS, UI.kind, 'kind')}
+    <label class="note"><input type="checkbox" data-act="showdone" ${UI.showDone ? 'checked' : ''} style="min-height:auto"> 応募済・対象外にしたものも表示</label>
+    <div class="cal" style="margin-top:12px">${'月火水木金土日'.split('').map(w => `<div class="wd">${w}</div>`).join('')}
+    ${days.map(d => {
+      const items = L.onDay(ev, d);
+      const k = L.ymd(d);
+      return `<div class="d ${d.getMonth() + 1 !== m ? 'out' : ''} ${k === T() ? 'today' : ''}"><span class="n">${d.getDate()}</span>${items.slice(0, 3).map(e => `<button class="c ${e.deadline === k ? 'dl' : ''} ${esc(e.status)}" data-open="${esc(e.id)}" title="${esc(e.title)}">${e.deadline === k ? '締切 ' : ''}${esc(e.title)}</button>`).join('')}${items.length > 3 ? `<span class="note">他${items.length - 3}件</span>` : ''}</div>`;
+    }).join('')}</div>
+    <section class="sec"><div class="head"><h2>${m}月に関係する予定</h2><span class="count">${list.length}</span></div>
+      <p class="note">日付が決まっていないものは「時期の目安」として、その月全体にかかる予定として出しています。</p>
+      ${rows(list, 'この月の予定はありません。')}</section>
+    <details class="add"><summary>自分で予定を追加する（説明会・面接・OB訪問など）</summary>
+      <form id="addf" class="form" style="margin-top:12px">
+        <label class="f">タイトル<input name="title" required maxlength="120"></label>
+        <label class="f">日付<input name="start" type="date"></label>
+        <label class="f">締切<input name="deadline" type="date"></label>
+        <label class="f">種類<select name="kind">${Object.entries(L.KINDS).map(([k, v]) => `<option value="${k}" ${k === 'event' ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+        <label class="f">業界<select name="ind"><option value="">全業界</option>${D.profile.industries.map(i => `<option value="${i}">${esc(indName(i))}</option>`).join('')}</select></label>
+        <label class="f">URL<input name="url" type="url" placeholder="https://"></label>
+        <label class="f" style="grid-column:1/-1">メモ<textarea name="note" maxlength="2000"></textarea></label>
+        <button class="btn pri">追加する</button>
+      </form></details>`;
+}
+
+/* ---------- ロードマップ ---------- */
+function vRoad() {
+  const a = L.first('2026-12'), b = L.last('2029-03'), tot = L.days(a, b), td = TD();
+  const pct = d => Math.max(0, Math.min(100, (L.days(a, d) / tot) * 100));
+  const ev = all().filter(e => L.span(e));
+  const ticks = [];
+  for (let d = new Date(a); d <= b; d.setMonth(d.getMonth() + 1)) if (d.getMonth() % 3 === 0) ticks.push(new Date(d));
+  const lanes = [['', '全業界共通'], ...D.profile.industries.map(i => [i, indName(i)])];
+  const bar = e => {
+    const s = L.span(e), x = L.timing(e, T());
+    return `<div class="lane-row" data-open="${esc(e.id)}" tabindex="0"><div class="lb" title="${esc(e.title)}">${esc(e.title)}</div>
+      <div class="tr"><div class="bx ${esc(e.status)} ${x.phase === 'open' || x.phase === 'urgent' ? 'hot' : ''}" style="left:${pct(s.from)}%;width:${Math.max(0.6, pct(L.addDays(s.to, 1)) - pct(s.from))}%"></div><div class="nowline" style="left:${pct(td)}%"></div></div></div>`;
+  };
+  return `<section class="sec"><h2>2029年3月の卒業までの道のり</h2>
+    <p class="note">黒は公式発表・報道、斜線は前年実績からの推定、朱色は今まさに動いているもの。行を押すと詳細を開きます。</p>
+    <div class="scroll"><div class="road">
+      <div class="axis"><div></div><div class="t">${ticks.map(d => `<span class="tick ${d.getMonth() === 0 ? 'y' : ''}" style="left:${pct(d)}%">${d.getMonth() === 0 ? d.getFullYear() + '年' : d.getMonth() + 1 + '月'}</span>`).join('')}<div class="nowline" style="left:${pct(td)}%"></div></div></div>
+      ${lanes.map(([k, name]) => {
+        const list = ev.filter(e => (k ? e.industries?.includes(k) : !e.industries?.length)).sort((p, q) => L.span(p).from - L.span(q).from);
+        return list.length ? `<div class="lane-h">${esc(name)}</div>${list.map(bar).join('')}` : '';
+      }).join('')}
+    </div></div></section>`;
+}
+
+/* ---------- スキル ---------- */
+function vSkills() {
+  const plan = L.skillPlan(D.skills, all(), T());
+  const label = { late: 'もう始めどきを過ぎています', now: '2週間以内に始める', later: 'まだ先', none: '必要になる予定が未登録' };
+  return `<section class="sec"><h2>どのスキルが、いつの、何に必要か</h2>
+    <p class="note">「開始の目安」は、そのスキルが最初に必要になる予定の日から、準備期間を逆算した日です。</p>
+    <div class="cards">${plan.map(p => {
+      const s = p.skill, v = S.data.skill[s.id] ?? 0;
+      return `<article class="card ${p.state === 'late' || p.state === 'now' ? 'late' : ''}">
+        <h3>${esc(s.name)}</h3>
+        <span class="${p.state === 'late' || p.state === 'now' ? 'flag' : 'note'}">${label[p.state]}${p.state === 'late' ? `（${-p.lead}日遅れ）` : p.state === 'now' ? `（あと${p.lead}日）` : ''}</span>
+        <dl><dt>目標</dt><dd>${esc(s.target)}</dd>
+          <dt>いつまでに</dt><dd>${p.need ? `${esc(L.fmt(L.ymd(p.need)))}　<a href="#" data-open="${esc(p.next.id)}">${esc(p.next.title)}</a>` : '—'}</dd>
+          <dt>開始の目安</dt><dd>${p.startBy ? esc(L.fmt(L.ymd(p.startBy))) : '—'}（準備に${s.prepWeeks}週間）</dd>
+          <dt>なぜ必要か</dt><dd>${esc(s.why)}</dd>
+          <dt>進め方</dt><dd>${esc(s.how)}</dd>
+          ${s.resources?.length ? `<dt>リンク</dt><dd>${s.resources.map(r => link(r.url, r.label)).join('<br>')}</dd>` : ''}
+          ${p.linked.length > 1 ? `<dt>必要な予定</dt><dd>${p.linked.length}件（${p.linked.slice(0, 4).map(e => esc(e.title)).join('、')}${p.linked.length > 4 ? ' ほか' : ''}）</dd>` : ''}</dl>
+        <label class="prog">進み具合<input type="range" min="0" max="100" step="10" value="${+v}" data-skill="${esc(s.id)}" aria-label="${esc(s.name)}の進み具合"><output>${+v}%</output></label>
+      </article>`;
+    }).join('')}</div></section>`;
+}
+
+/* ---------- コミュニティ ---------- */
+function vComm() {
+  const ev = all().filter(e => e.kind === 'community').sort(L.byAction);
+  return `<section class="sec"><div class="head"><h2>選抜コミュニティの予定</h2><span class="count">${ev.length}</span></div>${rows(ev, '登録された予定はありません。')}</section>
+    <section class="sec"><h2>選抜コミュニティ一覧</h2>
+    <p class="note">紹介記事で名前を確かめた段階のものが多く、募集時期は定期収集で公式サイトから埋めていきます。</p>
+    <div class="cards">${D.communities.map(c => `<article class="card">
+      <h3>${esc(c.name)}</h3><div class="meta">${badge(c.status)}${mineChip('c:' + c.id)}</div>
+      <dl><dt>運営</dt><dd>${esc(c.operator || '未確認')}</dd><dt>対象</dt><dd>${esc(c.target)}</dd>
+        <dt>業界</dt><dd>${esc(tags(c.industries))}</dd><dt>募集時期</dt><dd>${esc(c.window)}</dd>
+        ${c.note ? `<dt>メモ</dt><dd>${esc(c.note)}</dd>` : ''}${https(c.url) ? `<dt>リンク</dt><dd>${link(c.url, '公式・募集ページ')}</dd>` : ''}
+        <dt>確認日</dt><dd>${esc(c.verifiedAt)}</dd></dl>
+      ${statusSelect('c:' + c.id)}
+    </article>`).join('')}</div></section>`;
+}
+
+/* ---------- 奨学金 ---------- */
+function vSchol() {
+  const t = T(), p = S.data.profile;
+  const list = D.scholarships.map(s => ({ s, x: L.scholarshipTiming(s, t), el: L.eligibility(s, p, t) }))
+    .filter(o => UI.showNo || (o.el.state !== 'no' && o.x.phase !== 'past'))
+    .sort((a, b) => L.last(a.s.applyEnd || a.s.applyStart) - L.last(b.s.applyEnd || b.s.applyStart));
+  const elb = { ok: ['対象になりそう', 'ok-b'], check: ['条件を要確認', ''], no: ['対象外', 'no-b'] };
+  return `<section class="sec"><h2>奨学金の条件と期限</h2>
+    <p class="note">ここに入れた内容は、この端末と自分専用のサーバー領域にだけ保存され、データのリポジトリには入りません。</p>
+    <form class="form" id="proff" style="margin:12px 0 20px">
+      <label class="f">今の学年<select name="grade"><option value="">未設定</option>${[1, 2, 3, 4].map(g => `<option ${+p.grade === g ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
+      <label class="f">累積GPA<input name="gpa" inputmode="decimal" value="${esc(p.gpa)}" placeholder="例 3.2"></label>
+      <label class="f">都道府県（在住・在学）<input name="pref" value="${esc(p.pref)}" placeholder="例 東京都"></label>
+      <label class="note"><input type="checkbox" data-act="showno" ${UI.showNo ? 'checked' : ''} style="min-height:auto"> 対象外・募集終了も表示</label>
+    </form>
+    <div class="cards">${list.map(({ s, x, el }) => `<article class="card ${x.phase === 'open' || x.phase === 'urgent' ? 'late' : ''}">
+      <h3>${esc(s.name)}</h3>
+      <div class="meta"><span class="st ${elb[el.state][1]}">${elb[el.state][0]}</span>${badge(s.status)}<span>${esc(s.type)}</span>${mineChip('s:' + s.id)}</div>
+      <dl><dt>募集期間</dt><dd>${esc(L.fmtRange({ start: s.applyStart, end: s.applyEnd }))} <b class="${x.phase === 'open' || x.phase === 'urgent' ? 'flag' : ''}">${x.phase === 'past' ? '終了' : esc(L.leftLabel(x))}</b></dd>
+        <dt>実施</dt><dd>${esc(s.provider)}</dd><dt>金額</dt><dd>${esc(s.amount)}</dd>
+        <dt>応募の流れ</dt><dd>${esc(s.route)}</dd><dt>対象学年</dt><dd>${esc(s.grades.join('・'))}年（${esc(L.fmt(s.gradeAt))}時点）</dd>
+        <dt>条件</dt><dd><ul>${s.conditions.map(c => `<li>${esc(c)}</li>`).join('')}${s.incomeNote ? `<li>${esc(s.incomeNote)}</li>` : ''}</ul></dd>
+        <dt>併用</dt><dd>${esc(s.concurrent)}</dd>
+        ${el.why.length ? `<dt>判定の理由</dt><dd>${el.why.map(esc).join('<br>')}</dd>` : ''}
+        ${s.note ? `<dt>メモ</dt><dd>${esc(s.note)}</dd>` : ''}
+        <dt>出典</dt><dd>${link(s.url, '募集ページ')}（${esc(s.verifiedAt)} 確認）</dd></dl>
+      ${statusSelect('s:' + s.id, '応募の状況')}
+    </article>`).join('') || '<p class="empty">表示できる奨学金がありません。</p>'}</div>
+    ${!D.profile.university ? '<p class="note" style="margin-top:20px">大学独自や自治体の奨学金も探すには、データの profile.json に大学名と都道府県を入れてください（定期収集がそれを使って探します）。</p>' : ''}
+  </section>`;
+}
+
+/* ---------- 漏れチェック ---------- */
+function vCov() {
+  const cov = L.coverage(D.watchlist, all());
+  const allC = cov.flatMap(g => g.companies), hit = allC.filter(c => c.hits.length).length;
+  return `<section class="sec"><h2>情報の網羅状況</h2>
+    <p>ウォッチ中 ${allC.length}社のうち、29卒向けの企業別情報があるのは <b>${hit}社</b>。</p>
+    <div class="meter" aria-hidden="true"><i style="width:${(hit / allC.length) * 100}%"></i></div>
+    <p class="note">最後の自動収集：${esc(L.fmt(D.meta.lastRun))}（${esc(D.meta.runBy)}）。定期収集は確認日が古い企業から順に調べ、見つけた公式情報を追加します。</p>
+  </section>
+  ${cov.map(g => `<section class="sec"><div class="head"><h2>${esc(indName(g.industry))}</h2><span class="count">${g.companies.filter(c => c.hits.length).length}/${g.companies.length}</span></div>
+    <table class="stack"><thead><tr><th>企業</th><th>29卒向けの情報</th><th>最終確認</th></tr></thead><tbody>
+    ${g.companies.map(c => `<tr><td>${esc(c.name)}</td><td>${c.hits.length ? c.hits.map(e => `<a href="#" data-open="${esc(e.id)}">${esc(e.title)}</a>`).join('<br>') : '<span class="miss">未取得</span>'}</td><td>${esc(c.lastChecked || '未確認')}</td></tr>`).join('')}
+    </tbody></table></section>`).join('')}
+  <section class="sec"><div class="head"><h2>収集の履歴</h2></div>
+    <ul class="rows">${D.changelog.slice().reverse().map(c => `<li class="row" style="cursor:default"><div class="when">${esc(L.fmtShort(c.date))}<small>${esc(c.date.slice(0, 4))}</small></div><div><div class="ttl">${esc(c.summary)}</div><div class="meta">追加 ${c.added?.length || 0}件・更新 ${c.updated?.length || 0}件</div></div><div></div></li>`).join('')}</ul>
+  </section>`;
+}
+
+/* ---------- 詳細 ---------- */
+function openDetail(id) {
+  const e = find(id);
+  if (!e) return;
+  const x = L.timing(e, T());
+  const sk = (e.skills || []).map(s => D.skills.find(k => k.id === s)?.name).filter(Boolean);
+  $('#d-body').innerHTML = `<button class="btn sm d-close" data-act="close">閉じる</button>
+    <h3 id="d-title">${esc(e.title)}</h3>
+    <div class="meta">${badge(e.status)}<span>${esc(L.KINDS[e.kind] || '')}</span><span>${esc(tags(e.industries))}</span>${e.org ? `<span>${esc(e.org)}</span>` : ''}</div>
+    <div class="card" style="border-top:0"><dl>
+      ${e.start || e.end ? `<dt>時期</dt><dd>${esc(L.fmtRange(e))}${L.isDay(e.start) ? '' : '（日付は未確定）'}</dd>` : ''}
+      ${e.deadline ? `<dt>締切</dt><dd><b class="flag">${esc(L.fmt(e.deadline))}</b></dd>` : ''}
+      ${x.phase !== 'none' ? `<dt>残り</dt><dd>${x.phase === 'past' ? '終了' : esc(L.leftLabel(x))}</dd>` : ''}
+      ${sk.length ? `<dt>必要なスキル</dt><dd>${sk.map(esc).join('、')}</dd>` : ''}
+      ${e.note ? `<dt>メモ</dt><dd>${esc(e.note)}</dd>` : ''}
+      <dt>出典</dt><dd>${e.source ? esc(e.source) + ' ' : ''}${link(e.url) || '（なし）'}</dd>
+      ${e.verifiedAt ? `<dt>確認日</dt><dd>${esc(e.verifiedAt)}</dd>` : ''}
+    </dl></div>
+    ${statusSelect(e.id)}
+    <label class="f">自分用メモ<textarea data-note="${esc(e.id)}" maxlength="4000">${esc(S.data.notes[e.id] || '')}</textarea></label>
+    ${e.status === 'mine' ? `<button class="btn sm" data-act="del" data-id="${esc(e.id)}">この予定を削除</button>` : ''}`;
+  const dlg = $('#detail');
+  if (!dlg.open) dlg.showModal();
+}
+
+/* ---------- ルーティングと操作 ---------- */
+const VIEWS = { today: ['今やること', vToday], calendar: ['カレンダー', vCal], roadmap: ['ロードマップ', vRoad], skills: ['スキル', vSkills], communities: ['コミュニティ', vComm], scholarships: ['奨学金', vSchol], coverage: ['漏れチェック', vCov] };
+function render() {
+  const k = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'today';
+  $('#tabs').innerHTML = Object.entries(VIEWS).map(([id, [n]]) => `<a href="#${id}" ${id === k ? 'aria-current="page"' : ''}>${n}</a>`).join('');
+  const y = scrollY;
+  $('#view').innerHTML = VIEWS[k][1]();
+  scrollTo(0, y);
+}
+addEventListener('hashchange', () => { render(); scrollTo(0, 0); });
+
+function downloadICS() {
+  const blob = new Blob([L.toICS(filtered(all()))], { type: 'text/calendar;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'shukatsu-radar.ics';
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+document.addEventListener('click', ev => {
+  const o = ev.target.closest('[data-open]');
+  if (o) { ev.preventDefault(); return openDetail(o.dataset.open); }
+  const g = ev.target.closest('[data-go]');
+  if (g) { location.hash = g.dataset.go; return; }
+  const c = ev.target.closest('[data-chip]');
+  if (c) { const set = c.dataset.chip === 'ind' ? UI.ind : UI.kind; set.has(c.dataset.k) ? set.delete(c.dataset.k) : set.add(c.dataset.k); return render(); }
+  const a = ev.target.closest('[data-act]');
+  if (!a) return;
+  const act = a.dataset.act;
+  if (act === 'prev' || act === 'next') { let [y, m] = UI.month; m += act === 'next' ? 1 : -1; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } UI.month = [y, m]; render(); }
+  else if (act === 'thismonth') { UI.month = null; render(); }
+  else if (act === 'ics') downloadICS();
+  else if (act === 'seen') { S.data.lastSeen = T(); save(); render(); }
+  else if (act === 'close') $('#detail').close();
+  else if (act === 'del') { S.data.custom = S.data.custom.filter(e => e.id !== a.dataset.id); delete S.data.status[a.dataset.id]; delete S.data.notes[a.dataset.id]; save(); $('#detail').close(); render(); }
+});
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Enter' && ev.target.matches('[data-open],[data-go]')) ev.target.click();
+});
+document.addEventListener('change', ev => {
+  const t = ev.target;
+  if (t.dataset.status) { S.data.status[t.dataset.status] = t.value; save(); if (!$('#detail').open) render(); }
+  else if (t.dataset.act === 'showdone') { UI.showDone = t.checked; render(); }
+  else if (t.dataset.act === 'showno') { UI.showNo = t.checked; render(); }
+  else if (t.form?.id === 'proff') { S.data.profile[t.name] = t.value.trim(); save(); render(); }
+  else if (t.dataset.skill) { S.data.skill[t.dataset.skill] = +t.value; save(); }
+});
+document.addEventListener('input', ev => {
+  const t = ev.target;
+  if (t.dataset.note !== undefined) { S.data.notes[t.dataset.note] = t.value; save(); }
+  if (t.dataset.skill) t.nextElementSibling.textContent = t.value + '%';
+});
+document.addEventListener('submit', ev => {
+  if (ev.target.id !== 'addf') return;
+  ev.preventDefault();
+  const f = new FormData(ev.target);
+  const e = {
+    id: 'my-' + Date.now().toString(36), title: f.get('title').trim(), kind: f.get('kind'), status: 'mine',
+    industries: f.get('ind') ? [f.get('ind')] : [], start: f.get('start') || undefined, deadline: f.get('deadline') || undefined,
+    url: https(f.get('url').trim()), note: f.get('note').trim(), skills: [], source: '自分で追加', verifiedAt: T()
+  };
+  if (!e.title || (!e.start && !e.deadline)) return;
+  S.data.custom.push(e); save(); render();
+});
+$('#detail').addEventListener('close', render);
+
+(async () => {
+  try {
+    const got = await Promise.all(FILES.map(f => fetch(`data/${f}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f); return r.json(); })));
+    FILES.forEach((f, i) => (D[f] = got[i]));
+  } catch (e) {
+    $('#view').innerHTML = `<p class="empty">データを読み込めませんでした（${esc(e.message)}）。再読み込みしてください。</p>`;
+    return;
+  }
+  await initState();
+  render();
+})();

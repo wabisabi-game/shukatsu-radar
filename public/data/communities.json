@@ -1,0 +1,9 @@
+[
+  {"id":"gs-academia","name":"外資就活アカデミア","operator":"外資就活ドットコム","industries":["consulting","finance"],"target":"外資戦略コンサル・投資銀行志望","window":"2027年1〜2月が募集のピーク（推定）","status":"estimated","url":"","note":"選考あり。募集の時期は外資就活ドットコムの記事（27・28卒の傾向）による。","verifiedAt":"2026-12-13"},
+  {"id":"nexvel","name":"NEXVEL（ネクスベル）","operator":"","industries":["consulting","finance"],"target":"外資戦略コンサル・投資銀行などのトップ企業志望","window":"未確認","status":"estimated","url":"","note":"紹介記事で名前を確認しただけ。運営会社・募集時期は収集で確かめる。","verifiedAt":"2026-12-13"},
+  {"id":"solve","name":"SOLVE","operator":"インプロ・グループ株式会社","industries":["consulting"],"target":"外資戦略コンサル志望","window":"未確認","status":"estimated","url":"","note":"紹介記事による。","verifiedAt":"2026-12-13"},
+  {"id":"yc","name":"YC塾","operator":"","industries":["consulting","finance"],"target":"外資戦略コンサル・投資銀行の上位企業志望","window":"未確認","status":"estimated","url":"","note":"記事によって『大学3年生限定』との記載もあり、対象学年は要確認。2013年から活動とされる。","verifiedAt":"2026-12-13"},
+  {"id":"factlogic","name":"FactLogic Executive（ファクロジエグゼ）","operator":"FactLogic","industries":["consulting","finance"],"target":"外資系志望","window":"未確認","status":"estimated","url":"","note":"紹介記事による。","verifiedAt":"2026-12-13"},
+  {"id":"bizreach-academia","name":"Bizreach Campus Academia","operator":"ビズリーチ","industries":["consulting","finance","shosha","developer"],"target":"外資・商社・デベロッパーなど幅広い業界","window":"未確認","status":"estimated","url":"","note":"紹介記事による。","verifiedAt":"2026-12-13"},
+  {"id":"alpha-shosha","name":"アルファ商社道場","operator":"アルファ・アカデミー","industries":["shosha"],"target":"総合商社志望（27〜29卒の大学1・2年）","window":"前回は2026年2月14日に選考会。今期は2027年2月ごろと推定","status":"estimated","url":"https://college.alpha-academy.com/entry_pages/3354","note":"完全選抜制と案内されている。","verifiedAt":"2026-12-13"}
+]
