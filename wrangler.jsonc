@@ -1,0 +1,12 @@
+{
+  "name": "shukatsu-radar",
+  "main": "server/worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": true },
+  "kv_namespaces": [{ "binding": "STATE", "id": "KV_ID_PLACEHOLDER" }],
+  // ACCESS_TEAM（Zero Trust のチーム名）と ACCESS_AUD（Access アプリの AUD タグ）は Access 設定後に入れる。
+  // 揃うまで /api/state は 503 を返し、アプリは「この端末だけに保存」で動く。
+  "vars": { "ACCESS_TEAM": "", "ACCESS_AUD": "" },
+  // OWNER_EMAIL はリポジトリに書かず、wrangler secret で入れる。
+  "observability": { "enabled": false }
+}
