@@ -16,7 +16,7 @@
 ```
 クラウド定期タスク（Claude, COLLECTOR.md に従う）
    └─ Web検索 → public/data/*.json を更新 → validate → git push
-GitHub（非公開リポジトリ shinn-beep/shukatsu-radar）
+GitHub（非公開リポジトリ wabisabi-game/shukatsu-radar）
    └─ push のたびに Workers Builds が自動で wrangler deploy
 Cloudflare Workers（KonnyakuTraining と同じ「静的ファイル＋Worker」構成）
    ├─ public/ をそのまま配信（ビルド手順なし、noindex）
