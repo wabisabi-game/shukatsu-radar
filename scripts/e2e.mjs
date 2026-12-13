@@ -9,7 +9,7 @@ const srv = spawn(process.execPath, ['scripts/serve.mjs'], { env: { ...process.e
 await new Promise(r => setTimeout(r, 600));
 const browser = await chromium.launch({ executablePath: EDGE });
 const problems = [];
-const views = ['today', 'calendar', 'roadmap', 'skills', 'communities', 'scholarships', 'coverage'];
+const views = ['today', 'calendar', 'roadmap', 'skills', 'communities', 'scholarships', 'coverage', 'targets'];
 try {
   for (const [name, vp, scheme] of [['pc', { width: 1280, height: 900 }, 'light'], ['phone', { width: 390, height: 844 }, 'light'], ['phone-dark', { width: 390, height: 844 }, 'dark']]) {
     const ctx = await browser.newContext({ viewport: vp, colorScheme: scheme, acceptDownloads: true, deviceScaleFactor: name === 'pc' ? 1 : 2 });
@@ -79,6 +79,51 @@ try {
   await p2.click('[data-act=backup]'); await p2.fill('#bk-in', 'こわれた文字列'); await p2.click('[data-act=bk-load]');
   if (!(await p2.locator('dialog .flag').textContent()).includes('読み込めません')) problems.push('import: 壊れた入力を受け付けた');
   await ctx2.close();
+
+  // 収集対象ページ：GitHub API を偽物に差し替えて、保存の流れと中身を確かめる
+  const ctx3 = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const p3 = await ctx3.newPage();
+  p3.on('pageerror', e => problems.push(`targets: pageerror ${e.message}`));
+  const fs = await import('node:fs');
+  const remote = f => JSON.parse(fs.readFileSync(`public/data/${f}.json`, 'utf8'));
+  const sent = {};
+  await p3.route('https://api.github.com/**', async route => {
+    const u = new URL(route.request().url()), m = route.request().method();
+    const body = route.request().postData() ? JSON.parse(route.request().postData()) : null;
+    if (u.pathname.endsWith('/git/ref/heads/main')) return route.fulfill({ json: { object: { sha: 'c0' } } });
+    if (u.pathname.endsWith('/git/commits/c0')) return route.fulfill({ json: { tree: { sha: 't0' } } });
+    const cm = u.pathname.match(/contents\/public\/data\/(\w+)\.json$/);
+    if (cm) { const w = remote(cm[1]); if (cm[1] === 'watchlist') w[0].companies[0].lastChecked = '2026-12-20'; return route.fulfill({ json: { content: Buffer.from(JSON.stringify(w)).toString('base64') } }); }
+    if (u.pathname.endsWith('/git/trees') && m === 'POST') { sent.tree = body; return route.fulfill({ json: { sha: 't1' } }); }
+    if (u.pathname.endsWith('/git/commits') && m === 'POST') { sent.commit = body; return route.fulfill({ json: { sha: 'c1' } }); }
+    if (u.pathname.endsWith('/git/refs/heads/main') && m === 'PATCH') { sent.ref = body; return route.fulfill({ json: {} }); }
+    return route.fulfill({ status: 500, json: {} });
+  });
+  await p3.goto(base + '#targets'); await p3.waitForSelector('.tg');
+  await p3.click('[data-tg-ind=gov]');
+  await p3.check('[data-tg-co="防衛装備庁"]');
+  await p3.uncheck('[data-tg-co="スカイマーク"]');
+  await p3.check('[data-tg-cm=labbase]');
+  await p3.fill('#tg-add [name=name]', 'テスト重工'); await p3.click('#tg-add button');
+  await p3.fill('#tg-q', '重工');
+  if ((await p3.locator('.tg li').count()) < 3) problems.push('targets: 絞り込みで重工が出ない');
+  await p3.fill('#tg-q', '');
+  await p3.screenshot({ path: 'e2e-out/phone-targets.png', fullPage: true });
+  await p3.click('details.add summary >> text=GitHub に直接保存');
+  await p3.fill('#tg-token', 'github_pat_test'); await p3.click('[data-act=tg-settoken]');
+  await p3.click('[data-act=tg-save]');
+  await p3.waitForFunction(() => /保存しました|保存できません/.test(document.querySelector('#tg-msg')?.textContent || ''));
+  const msg = await p3.locator('#tg-msg').textContent();
+  if (!msg.includes('保存しました')) problems.push('targets: ' + msg);
+  const files = Object.fromEntries((sent.tree?.tree || []).map(t => [t.path.split('/').pop(), JSON.parse(t.content)]));
+  const wl = files['watchlist.json'];
+  const coNames = wl ? wl.flatMap(g => g.companies.map(c => c.name)) : [];
+  if (!coNames.includes('防衛装備庁') || !coNames.includes('テスト重工') || coNames.includes('スカイマーク')) problems.push('targets: 保存した企業一覧がおかしい');
+  if (wl && wl.flatMap(g => g.companies).find(c => c.name === '三菱重工業')?.lastChecked !== '2026-12-20') problems.push('targets: 収集側の lastChecked を消してしまう');
+  if (!files['communities.json']?.find(c => c.id === 'labbase')?.watch) problems.push('targets: コミュニティの選択が保存されない');
+  if (!files['profile.json']?.industries.includes('gov')) problems.push('targets: 業界の選択が保存されない');
+  if (sent.commit?.author?.name !== 'wabisabi-game' || sent.ref?.sha !== 'c1') problems.push('targets: コミットの作成者か参照の更新がおかしい');
+  await ctx3.close();
 } finally {
   await browser.close(); srv.kill();
 }

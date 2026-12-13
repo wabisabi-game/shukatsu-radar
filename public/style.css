@@ -142,3 +142,19 @@ dialog::backdrop{background:#0008}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}
   .row{grid-template-columns:52px minmax(0,1fr)}.left{grid-column:2;text-align:left}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* 収集対象 */
+.kpis{display:flex;flex-wrap:wrap;gap:8px 32px;margin:12px 0 0}
+.kpis div{font-size:14px;color:var(--mute)}
+.kpis b{display:block;font:800 56px/1 var(--cond);color:var(--acc)}
+.tg-h{font-size:16px;font-weight:900;margin:20px 0 4px;display:flex;gap:12px;align-items:baseline}
+.tg-h span{font-size:13px;font-weight:400;color:var(--mute)}
+.tg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 24px}
+.tg li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.tg label{display:flex;align-items:center;gap:10px;min-height:36px;cursor:pointer;font-weight:600}
+.tg input{width:20px;height:20px;min-height:0;accent-color:var(--acc)}
+.tag{font-size:11px;padding:0 6px;border-radius:4px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.tag-alumni{background:var(--ink);color:var(--bg)}
+.tag-space{border:1px solid var(--acc);color:var(--acc);background:none}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+#tg-q{min-width:min(100%,240px)}

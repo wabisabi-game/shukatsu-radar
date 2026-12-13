@@ -1,0 +1,770 @@
+{
+ "sources": {
+  "alumni": "工学系（航空宇宙・機械）の大学院修了者の主な就職先。大学が公開している進路資料（2020〜2024年度）より。持ち主の所属が分かるため出典URLは載せない。",
+  "popular": "理系の大学院生が企業に『気になる』を送った人数の上位（就活サービスの集計、2026年10月）。就職の実績ではなく関心の指標。",
+  "space": "航空宇宙・宇宙ベンチャー"
+ },
+ "companies": [
+  {
+   "name": "三菱重工業",
+   "industry": "heavy",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "川崎重工業",
+   "industry": "heavy",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "IHI",
+   "industry": "heavy",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "IHIエアロスペース",
+   "industry": "heavy",
+   "tags": [
+    "alumni",
+    "space"
+   ]
+  },
+  {
+   "name": "SUBARU",
+   "industry": "heavy",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "SUBARU航空宇宙カンパニー",
+   "industry": "heavy",
+   "tags": [
+    "alumni",
+    "space"
+   ]
+  },
+  {
+   "name": "三菱電機",
+   "industry": "heavy",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "NEC",
+   "industry": "heavy",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "NEC航空宇宙システム",
+   "industry": "heavy",
+   "tags": [
+    "alumni",
+    "space"
+   ]
+  },
+  {
+   "name": "住友精密工業",
+   "industry": "heavy",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "宇宙航空研究開発機構（JAXA）",
+   "industry": "heavy",
+   "tags": [
+    "alumni",
+    "space"
+   ]
+  },
+  {
+   "name": "アストロスケール",
+   "industry": "heavy",
+   "tags": [
+    "alumni",
+    "space"
+   ]
+  },
+  {
+   "name": "ispace",
+   "industry": "heavy",
+   "tags": [
+    "space"
+   ]
+  },
+  {
+   "name": "Synspective",
+   "industry": "heavy",
+   "tags": [
+    "space"
+   ]
+  },
+  {
+   "name": "iQPS",
+   "industry": "heavy",
+   "tags": [
+    "space"
+   ]
+  },
+  {
+   "name": "インターステラテクノロジズ",
+   "industry": "heavy",
+   "tags": [
+    "alumni",
+    "space"
+   ]
+  },
+  {
+   "name": "アークエッジ・スペース",
+   "industry": "heavy",
+   "tags": [
+    "alumni",
+    "space"
+   ]
+  },
+  {
+   "name": "Axelspace",
+   "industry": "heavy",
+   "tags": [
+    "alumni",
+    "space"
+   ]
+  },
+  {
+   "name": "Pale Blue",
+   "industry": "heavy",
+   "tags": [
+    "alumni",
+    "space"
+   ]
+  },
+  {
+   "name": "有人宇宙システム",
+   "industry": "heavy",
+   "tags": [
+    "alumni",
+    "space"
+   ]
+  },
+  {
+   "name": "エアバス・ジャパン",
+   "industry": "heavy",
+   "tags": [
+    "alumni",
+    "space"
+   ]
+  },
+  {
+   "name": "トヨタ自動車",
+   "industry": "jp",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "本田技研工業",
+   "industry": "jp",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "日産自動車",
+   "industry": "jp",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "日立製作所",
+   "industry": "jp",
+   "tags": [
+    "alumni",
+    "popular"
+   ]
+  },
+  {
+   "name": "ソニーグループ",
+   "industry": "jp",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "任天堂",
+   "industry": "jp",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "キーエンス",
+   "industry": "jp",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "キヤノン",
+   "industry": "jp",
+   "tags": [
+    "alumni",
+    "popular"
+   ]
+  },
+  {
+   "name": "パナソニック",
+   "industry": "jp",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "ファナック",
+   "industry": "jp",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "富士フイルム",
+   "industry": "jp",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "ダイキン工業",
+   "industry": "jp",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "東芝",
+   "industry": "jp",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "日本製鉄",
+   "industry": "jp",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "INPEX",
+   "industry": "jp",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "旭化成",
+   "industry": "jp",
+   "tags": [
+    "alumni",
+    "popular"
+   ]
+  },
+  {
+   "name": "東レ",
+   "industry": "jp",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "ブリヂストン",
+   "industry": "jp",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "東京ガス",
+   "industry": "jp",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "日揮ホールディングス",
+   "industry": "jp",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "千代田化工建設",
+   "industry": "jp",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "東日本旅客鉄道（JR東日本）",
+   "industry": "jp",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "東海旅客鉄道（JR東海）",
+   "industry": "jp",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "NTT（研究開発）",
+   "industry": "jp",
+   "tags": [
+    "popular"
+   ]
+  },
+  {
+   "name": "シャープ",
+   "industry": "jp",
+   "tags": [
+    "popular"
+   ]
+  },
+  {
+   "name": "アマゾンウェブサービスジャパン",
+   "industry": "tech",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "日本マイクロソフト",
+   "industry": "tech",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "Google",
+   "industry": "tech",
+   "tags": []
+  },
+  {
+   "name": "LINEヤフー",
+   "industry": "tech",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "DeNA",
+   "industry": "tech",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "メルカリ",
+   "industry": "tech",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "楽天グループ",
+   "industry": "tech",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "リクルート",
+   "industry": "tech",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "NTTデータ",
+   "industry": "tech",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "野村総合研究所",
+   "industry": "tech",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "富士通",
+   "industry": "tech",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "日本IBM",
+   "industry": "tech",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "ソフトバンク",
+   "industry": "tech",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "ティアフォー",
+   "industry": "tech",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "ELYZA",
+   "industry": "tech",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "ブレインパッド",
+   "industry": "tech",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "Indeed",
+   "industry": "tech",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "Cygames",
+   "industry": "tech",
+   "tags": [
+    "popular"
+   ]
+  },
+  {
+   "name": "ARISE analytics",
+   "industry": "tech",
+   "tags": [
+    "popular"
+   ]
+  },
+  {
+   "name": "Preferred Networks",
+   "industry": "tech",
+   "tags": []
+  },
+  {
+   "name": "マッキンゼー・アンド・カンパニー",
+   "industry": "consulting",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "ボストン コンサルティング グループ",
+   "industry": "consulting",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "ベイン・アンド・カンパニー",
+   "industry": "consulting",
+   "tags": []
+  },
+  {
+   "name": "アーサー・ディ・リトル",
+   "industry": "consulting",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "アクセンチュア",
+   "industry": "consulting",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "PwCコンサルティング（Strategy&）",
+   "industry": "consulting",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "EYストラテジー・アンド・コンサルティング",
+   "industry": "consulting",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "デロイト トーマツ コンサルティング",
+   "industry": "consulting",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "三菱総合研究所",
+   "industry": "consulting",
+   "tags": [
+    "alumni",
+    "popular"
+   ]
+  },
+  {
+   "name": "三菱UFJリサーチ&コンサルティング",
+   "industry": "consulting",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "フューチャーアーキテクト",
+   "industry": "consulting",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "ゴールドマン・サックス",
+   "industry": "finance",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "モルガン・スタンレー",
+   "industry": "finance",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "JPモルガン",
+   "industry": "finance",
+   "tags": []
+  },
+  {
+   "name": "野村證券",
+   "industry": "finance",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "SMBC日興証券",
+   "industry": "finance",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "三菱UFJ銀行",
+   "industry": "finance",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "日本銀行",
+   "industry": "finance",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "日本政策投資銀行",
+   "industry": "finance",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "東京海上日動火災保険",
+   "industry": "finance",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "三井住友海上火災保険",
+   "industry": "finance",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "第一生命保険",
+   "industry": "finance",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "三菱商事",
+   "industry": "shosha",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "三井物産",
+   "industry": "shosha",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "伊藤忠商事",
+   "industry": "shosha",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "丸紅",
+   "industry": "shosha",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "住友商事",
+   "industry": "shosha",
+   "tags": []
+  },
+  {
+   "name": "豊田通商",
+   "industry": "shosha",
+   "tags": []
+  },
+  {
+   "name": "双日",
+   "industry": "shosha",
+   "tags": []
+  },
+  {
+   "name": "三井不動産",
+   "industry": "developer",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "森トラスト",
+   "industry": "developer",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "三菱地所",
+   "industry": "developer",
+   "tags": []
+  },
+  {
+   "name": "住友不動産",
+   "industry": "developer",
+   "tags": []
+  },
+  {
+   "name": "森ビル",
+   "industry": "developer",
+   "tags": []
+  },
+  {
+   "name": "全日本空輸(ANA)",
+   "industry": "airline",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "日本航空(JAL)",
+   "industry": "airline",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "スカイマーク",
+   "industry": "airline",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "ジェイエア",
+   "industry": "airline",
+   "tags": []
+  },
+  {
+   "name": "ANAウイングス",
+   "industry": "airline",
+   "tags": []
+  },
+  {
+   "name": "国土交通省（航空局）",
+   "industry": "gov",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "防衛装備庁",
+   "industry": "gov",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "経済産業省",
+   "industry": "gov",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "特許庁",
+   "industry": "gov",
+   "tags": [
+    "alumni"
+   ]
+  },
+  {
+   "name": "文部科学省",
+   "industry": "gov",
+   "tags": [
+    "alumni"
+   ]
+  }
+ ]
+}

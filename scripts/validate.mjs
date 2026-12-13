@@ -1,7 +1,7 @@
 // データの形を確かめる。定期収集エージェントは push 前に必ず実行する。
 // 使い方: node scripts/validate.mjs   （問題があれば一覧を出して終了コード1）
 import { readFileSync } from 'node:fs';
-import { INDUSTRIES, KINDS, STATUS, parts } from '../public/logic.js';
+import { INDUSTRIES, KINDS, STATUS, TAGS, parts } from '../public/logic.js';
 
 const dir = new URL('../public/data/', import.meta.url);
 const errors = [];
@@ -16,7 +16,7 @@ const ymd = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '');
 
 const events = load('events.json'), skills = load('skills.json'), comms = load('communities.json');
 const schols = load('scholarships.json'), watch = load('watchlist.json'), profile = load('profile.json');
-const changelog = load('changelog.json'), meta = load('meta.json');
+const changelog = load('changelog.json'), meta = load('meta.json'), cands = load('candidates.json');
 
 const skillIds = new Set((skills || []).map(s => s.id));
 const uniq = (f, list) => {
@@ -59,6 +59,12 @@ for (const c of comms || []) {
   if (!url(c.url)) err('communities.json', c.id, 'url は https://');
 }
 
+for (const c of comms || []) if (c.watch !== undefined && typeof c.watch !== 'boolean') err('communities.json', c.id, 'watch は true か false');
+for (const c of cands?.companies || []) {
+  if (!c.name || !INDUSTRIES[c.industry]) err('candidates.json', c.name, 'name と正しい industry が必要');
+  for (const t of c.tags || []) if (!TAGS[t]) err('candidates.json', c.name, `tag が不正: ${t}`);
+}
+
 uniq('scholarships.json', schols);
 for (const s of schols || []) {
   if (!s.name || !s.provider) err('scholarships.json', s.id, 'name と provider が必要');
@@ -85,7 +91,7 @@ if (meta && !ymd(meta.lastRun)) err('meta.json', '-', 'lastRun は YYYY-MM-DD');
 // 公開リポジトリに個人を特定できる語が混ざっていないか（語のリストは非公開の定期タスク側から環境変数で渡す）
 if (process.env.PRIVATE_TERMS) {
   const re = new RegExp(process.env.PRIVATE_TERMS, 'i');
-  for (const f of ['events.json', 'skills.json', 'communities.json', 'scholarships.json', 'watchlist.json', 'profile.json', 'changelog.json', 'meta.json']) {
+  for (const f of ['events.json', 'skills.json', 'communities.json', 'scholarships.json', 'watchlist.json', 'profile.json', 'changelog.json', 'meta.json', 'candidates.json']) {
     const m = readFileSync(new URL(f, dir), 'utf8').match(re);
     if (m) errors.push(`${f}: 公開してはいけない語が入っている（${m[0].length}文字の語）。一般的な表現に書き換えること`);
   }

@@ -96,3 +96,20 @@ test('fmt', () => {
   assert.equal(L.fmt('2027-02'), '2027年2月');
   assert.equal(L.fmtRange({ start: '2027-02', end: '2027-03' }), '2027年2月 〜 3月');
 });
+
+test('収集対象：選んだ企業だけ残り、lastChecked は引き継ぎ、外した業界は落ちる', () => {
+  const cur = {
+    watchlist: [{ industry: 'heavy', companies: [{ name: '三菱重工業', aliases: ['MHI'], lastChecked: '2026-12-14' }, { name: 'IHI', aliases: [], lastChecked: null }] }, { industry: 'media', companies: [{ name: '電通', aliases: [], lastChecked: null }] }],
+    communities: [{ id: 'a', watch: true }, { id: 'b' }],
+    profile: { gradYear: 2029, industries: ['heavy', 'tech'] }
+  };
+  const draft = { industries: ['heavy', 'gov'], companies: [{ name: '三菱重工業', industry: 'heavy' }, { name: '防衛装備庁', industry: 'gov' }, { name: 'メルカリ', industry: 'tech' }], watchComms: { a: false }, newComms: [{ id: 'my-x', name: 'X', watch: true }] };
+  const r = L.applyTargets(cur, draft);
+  assert.deepEqual(r.watchlist, [
+    { industry: 'heavy', companies: [{ name: '三菱重工業', aliases: ['MHI'], lastChecked: '2026-12-14' }] },
+    { industry: 'gov', companies: [{ name: '防衛装備庁', aliases: [], lastChecked: null }] }
+  ]);
+  assert.deepEqual(r.communities.map(c => [c.id, c.watch]), [['a', false], ['b', true], ['my-x', true]]);
+  assert.deepEqual(r.profile, { gradYear: 2029, industries: ['heavy', 'gov'] });
+  assert.ok(L.sameCompany({ name: 'ANA全日空', aliases: ['ANA'] }, { name: 'ANA', aliases: [] }));
+});

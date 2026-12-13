@@ -17,7 +17,7 @@
    確認した会社は、何も見つからなくても `lastChecked` を今日にする。
 4. **業界ごとの推定の更新**：`status: "estimated"` の予定のうち、開始が90日以内に迫ったものは優先して確かめ、
    公式の日程が出ていれば日付と出典を差し替えて `confirmed` にする。外れていたら `note` に経緯を書いて直す。
-5. **選抜コミュニティ**：`communities.json` の各コミュニティについて、公式サイトのURL・運営・募集時期・対象学年を確かめて埋める。
+5. **選抜コミュニティ**：`communities.json` のうち `watch` が false でないものについて、公式サイトのURL・運営・募集時期・対象学年を確かめて埋める。
    29卒（今の大学2年）を対象にした新しいコミュニティが見つかったら追加する。募集日程が分かれば `kind: "community"` の予定も作る。
 6. **奨学金**：`scholarships.json` の各項目の次回募集を確かめる。加えて、まだ登録していない**大学生の在学中に応募できる給付型**の奨学金を
    毎回いくつか探して追加する。候補の例（すべて未確認、実在と条件を必ず確かめること）：似鳥国際奨学財団、竹中育英会、
@@ -55,11 +55,13 @@ WebFetch で開けないサイト（ネットワーク許可の外）があっ�
 - 日付は `YYYY-MM-DD`（日付まで確定）か `YYYY-MM`（月単位の目安）。期間は `start` と `end`、締切は `deadline`。
 - `events.json` の項目：`id`（英小文字・数字・ハイフン、例 `mitsubishi-corp-summer-2027`）、`title`、`org`（企業名。
   `watchlist.json` の `name` か `aliases` と同じ表記にすると漏れチェックに反映される）、`kind`（intern / selection / community / event / rule / milestone）、
-  `industries`（heavy=重工・航空宇宙 / consulting / finance / tech / shosha / developer / airline / jp。全業界なら空配列）、`start` `end` `deadline`、
+  `industries`（heavy=重工・航空宇宙 / consulting / finance / tech / shosha / developer / airline / jp / gov=官公庁・研究機関。全業界なら空配列）、`start` `end` `deadline`、
   `status`、`skills`（`skills.json` の id）、`url`、`source`、`note`、`verifiedAt`、`addedAt`。
 - `skills` には、その選考で実際に問われるもの（ケース面接、コーディングテスト、英語面接、Webテストなど）を入れる。
   必要なスキルが `skills.json` になければ、`id`・`name`・`target`・`prepWeeks`・`why`・`how` を書いて追加してよい。
-- 新しい業界の企業を追うべきだと分かったら、`watchlist.json` の該当する業界に追加してよい（業界のキーは増やさない）。
+- 調べる対象（`watchlist.json` の企業、`communities.json` の `watch`、`profile.json` の `industries`）は持ち主がアプリの「収集対象」ページで決める。
+  エージェントは勝手に企業を外したり `watch` を変えたりしない。追うべき企業を見つけたら、`candidates.json` の候補に足して最後のメッセージで提案する。
+- `profile.json` の `industries` にない業界は調べない。
 
 ## してはいけないこと
 

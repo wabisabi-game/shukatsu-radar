@@ -2,9 +2,10 @@
 // 日付は 'YYYY-MM-DD'（日まで確定）か 'YYYY-MM'（月単位の目安）の文字列。
 
 export const INDUSTRIES = {
-  consulting: '外資コンサル', finance: '外資金融', tech: 'IT・テック', shosha: '総合商社',
-  heavy: '重工・航空宇宙', developer: 'デベロッパー', airline: 'エアライン', jp: '日系大手'
+  heavy: '重工・航空宇宙', consulting: '外資コンサル', finance: '外資金融', tech: 'IT・テック', shosha: '総合商社',
+  developer: 'デベロッパー', airline: 'エアライン', jp: '日系大手', gov: '官公庁・研究機関'
 };
+export const TAGS = { alumni: '工学系院卒の就職先', popular: '理系院生の関心が高い', space: '航空宇宙・宇宙' };
 export const KINDS = {
   intern: 'インターン', selection: '本選考', community: '選抜コミュニティ',
   event: 'イベント', rule: 'ルール', milestone: '自分の目標'
@@ -191,3 +192,21 @@ export function toICS(events, stamp = new Date()) {
   out.push('END:VCALENDAR');
   return out.join('\r\n') + '\r\n';
 }
+
+// 収集対象の下書き（選んだ業界・企業・コミュニティ）を、リポジトリの watchlist / communities / profile に当てはめる。
+// 既にある企業の lastChecked と別名は引き継ぐ。選んでいない業界の企業は外す。
+export function applyTargets({ watchlist, communities, profile }, draft) {
+  const old = new Map(watchlist.flatMap(g => g.companies.map(c => [c.name, c])));
+  const inds = new Set(draft.industries);
+  const groups = Object.keys(INDUSTRIES).filter(i => inds.has(i)).map(i => ({
+    industry: i,
+    companies: draft.companies.filter(c => c.industry === i).map(c => ({
+      name: c.name, aliases: old.get(c.name)?.aliases ?? c.aliases ?? [], lastChecked: old.get(c.name)?.lastChecked ?? null
+    }))
+  })).filter(g => g.companies.length);
+  const comms = communities.map(c => ({ ...c, watch: draft.watchComms[c.id] ?? c.watch !== false }));
+  for (const n of draft.newComms || []) if (!comms.some(c => c.id === n.id)) comms.push(n);
+  return { watchlist: groups, communities: comms, profile: { ...profile, industries: Object.keys(INDUSTRIES).filter(i => inds.has(i)) } };
+}
+// 名前か別名が一致するか
+export const sameCompany = (a, b) => [a.name, ...(a.aliases || [])].some(n => n === b.name || (b.aliases || []).includes(n));

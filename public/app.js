@@ -3,7 +3,7 @@ import * as L from './logic.js';
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const https = u => (/^https:\/\/[^\s"<>]+$/.test(u || '') ? u : '');
-const FILES = ['profile', 'events', 'communities', 'skills', 'scholarships', 'watchlist', 'changelog', 'meta'];
+const FILES = ['profile', 'events', 'communities', 'skills', 'scholarships', 'watchlist', 'changelog', 'meta', 'candidates'];
 const LS = 'shukatsu-radar-state';
 const D = {};
 const blank = () => ({ status: {}, notes: {}, skill: {}, profile: { grade: '4', gpa: '', pref: '' }, lastSeen: null, custom: [] });
@@ -287,6 +287,97 @@ function vCov() {
   </section>`;
 }
 
+/* ---------- 収集対象 ---------- */
+const REPO = 'wabisabi-game/shukatsu-radar';
+const TOKEN_KEY = 'shukatsu-radar-gh-token';
+const getToken = () => { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; } };
+function draftInit() {
+  if (UI.tg) return UI.tg;
+  UI.tg = {
+    industries: [...D.profile.industries],
+    companies: D.watchlist.flatMap(g => g.companies.map(c => ({ name: c.name, aliases: c.aliases || [], industry: g.industry }))),
+    watchComms: Object.fromEntries(D.communities.map(c => [c.id, c.watch !== false])),
+    newComms: [], q: '', tag: '', msg: ''
+  };
+  return UI.tg;
+}
+const draftResult = () => L.applyTargets({ watchlist: D.watchlist, communities: D.communities, profile: D.profile }, UI.tg);
+function changes() {
+  const r = draftResult();
+  return ['watchlist', 'communities', 'profile'].filter(k => JSON.stringify(r[k]) !== JSON.stringify(D[k]));
+}
+function vTargets() {
+  const g = draftInit(), inds = new Set(g.industries);
+  const q = g.q.trim().toLowerCase();
+  const picked = c => g.companies.some(x => L.sameCompany(x, c));
+  const cands = D.candidates.companies;
+  // 候補にない、自分で足した企業も一覧に出す
+  const extra = g.companies.filter(x => !cands.some(c => L.sameCompany(x, c))).map(x => ({ ...x, tags: [], mine: true }));
+  const list = [...cands, ...extra].filter(c => (!q || c.name.toLowerCase().includes(q)) && (!g.tag || c.tags.includes(g.tag)));
+  const ch = changes();
+  const nC = g.companies.filter(c => inds.has(c.industry)).length, nM = Object.values(g.watchComms).filter(Boolean).length + g.newComms.length;
+  const types = [...new Set(D.communities.map(c => c.type || '選抜コミュニティ'))];
+  return `<section class="sec"><h2>毎朝の収集で調べる対象を選ぶ</h2>
+    <p>ここで選んだ業界・企業・コミュニティを、定期収集が毎朝順番に調べます。保存すると GitHub のデータが書き換わり、翌朝の収集から使われます。</p>
+    <div class="kpis"><div><b>${inds.size}</b>業界</div><div><b>${nC}</b>社</div><div><b>${nM}</b>コミュニティ・サービス</div></div>
+  </section>
+  <section class="sec"><div class="head"><h2>業界</h2></div>
+    <p class="note">外した業界の企業は収集の対象から外れます。</p>
+    <div class="chips">${Object.entries(L.INDUSTRIES).map(([k, v]) => `<button class="chip" data-tg-ind="${k}" aria-pressed="${inds.has(k)}">${esc(v)}</button>`).join('')}</div>
+  </section>
+  <section class="sec"><div class="head"><h2>企業</h2><span class="count">${nC}</span></div>
+    <div class="bar-ctl"><input id="tg-q" type="search" placeholder="企業名で絞り込む" value="${esc(g.q)}" aria-label="企業名で絞り込む">
+      <div class="chips"><button class="chip" data-tg-tag="" aria-pressed="${!g.tag}">すべて</button>${Object.entries(L.TAGS).map(([k, v]) => `<button class="chip" data-tg-tag="${k}" aria-pressed="${g.tag === k}">${esc(v)}</button>`).join('')}</div></div>
+    <details class="add" style="margin-top:0"><summary>候補の出どころ</summary><ul class="note">${Object.entries(D.candidates.sources).map(([k, v]) => `<li><b>${esc(L.TAGS[k])}</b>：${esc(v)}</li>`).join('')}</ul></details>
+    ${Object.keys(L.INDUSTRIES).filter(i => inds.has(i)).map(i => {
+      const rows = list.filter(c => c.industry === i);
+      if (!rows.length) return '';
+      return `<h3 class="tg-h">${esc(L.INDUSTRIES[i])}<span>${g.companies.filter(c => c.industry === i).length}社を選択中</span></h3><ul class="tg">${rows.map(c => `<li><label><input type="checkbox" data-tg-co="${esc(c.name)}" data-ind="${esc(c.industry)}" ${picked(c) ? 'checked' : ''}><span>${esc(c.name)}</span></label>${c.tags.map(t => `<span class="tag tag-${t}">${esc(L.TAGS[t])}</span>`).join('')}${c.mine ? '<span class="tag">自分で追加</span>' : ''}</li>`).join('')}</ul>`;
+    }).join('')}
+    <form id="tg-add" class="form" style="margin-top:16px"><label class="f">候補にない企業を追加<input name="name" required maxlength="80" placeholder="例 三菱重工航空エンジン"></label>
+      <label class="f">業界<select name="ind">${Object.entries(L.INDUSTRIES).filter(([k]) => inds.has(k)).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label><button class="btn">追加</button></form>
+  </section>
+  <section class="sec"><div class="head"><h2>選抜コミュニティ・理系向けサービス</h2><span class="count">${nM}</span></div>
+    ${types.map(t => `<h3 class="tg-h">${esc(t)}</h3><ul class="tg">${D.communities.filter(c => (c.type || '選抜コミュニティ') === t).map(c => `<li><label><input type="checkbox" data-tg-cm="${esc(c.id)}" ${g.watchComms[c.id] ? 'checked' : ''}><span>${esc(c.name)}</span></label><span class="note">${esc(c.target)}</span></li>`).join('')}</ul>`).join('')}
+    ${g.newComms.length ? `<h3 class="tg-h">自分で追加</h3><ul class="tg">${g.newComms.map(c => `<li><span>${esc(c.name)}</span><button class="btn sm" data-act="tg-delcm" data-id="${esc(c.id)}">取り消す</button></li>`).join('')}</ul>` : ''}
+    <form id="tg-addcm" class="form" style="margin-top:16px"><label class="f">知っているコミュニティ・イベントを追加（収集で詳細を調べる）<input name="name" required maxlength="80"></label><button class="btn">追加</button></form>
+  </section>
+  <section class="sec savebar"><div class="head"><h2>保存</h2><span class="${ch.length ? 'flag' : 'note'}">${ch.length ? '未保存の変更あり' : '変更なし'}</span></div>
+    ${getToken() ? `<p>GitHub に保存できます（トークン設定済み）。<button class="btn sm" data-act="tg-forget">トークンを消す</button></p>`
+      : `<details class="add" style="margin-top:0"><summary>GitHub に直接保存するための設定（初回だけ）</summary>
+        <ol class="note"><li>wabisabi-game で GitHub にログインし、Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token。</li>
+          <li>Repository access は Only select repositories で <b>shukatsu-radar だけ</b>を選ぶ。Permissions の Contents を Read and write にする。</li>
+          <li>できたトークンを下に貼る。トークンはこの端末のブラウザにだけ保存され、GitHub との通信にだけ使います。</li></ol>
+        <div class="bar-ctl"><input id="tg-token" type="password" autocomplete="off" placeholder="github_pat_..." aria-label="GitHub トークン"><button class="btn" data-act="tg-settoken">保存する</button></div></details>`}
+    <div class="bar-ctl"><button class="btn pri" data-act="tg-save" ${ch.length && getToken() ? '' : 'disabled'}>GitHub に保存して収集に反映</button>
+      <button class="btn" data-act="tg-copy" ${ch.length ? '' : 'disabled'}>変更内容をコピー</button>
+      <button class="btn" data-act="tg-reset" ${ch.length ? '' : 'disabled'}>変更を取り消す</button></div>
+    <p class="flag" role="status" id="tg-msg">${esc(g.msg)}</p>
+  </section>`;
+}
+const b64dec = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, '')), c => c.charCodeAt(0)));
+async function saveTargets() {
+  const tok = getToken();
+  const gh = async (path, opt = {}) => {
+    const r = await fetch(`https://api.github.com/repos/${REPO}${path}`, { ...opt, headers: { Authorization: `Bearer ${tok}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opt.body ? { 'Content-Type': 'application/json' } : {}) } });
+    if (!r.ok) throw new Error(r.status === 401 ? 'トークンが無効か期限切れです' : r.status === 403 || r.status === 404 ? 'トークンにこのリポジトリへの書き込み権限がありません' : r.status === 409 || r.status === 422 ? 'ほかの更新と重なりました。もう一度保存してください' : `GitHub の応答 ${r.status}`);
+    return r.json();
+  };
+  const ref = await gh('/git/ref/heads/main');
+  const head = await gh(`/git/commits/${ref.object.sha}`);
+  // 定期収集が先に書き換えているかもしれないので、最新の内容に下書きを当てはめる
+  const cur = {};
+  for (const k of ['watchlist', 'communities', 'profile']) cur[k] = JSON.parse(b64dec((await gh(`/contents/public/data/${k}.json?ref=${ref.object.sha}`)).content));
+  const next = L.applyTargets(cur, UI.tg);
+  const files = ['watchlist', 'communities', 'profile'].filter(k => JSON.stringify(next[k]) !== JSON.stringify(cur[k]));
+  if (!files.length) return { files, next };
+  const tree = await gh('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: head.tree.sha, tree: files.map(k => ({ path: `public/data/${k}.json`, mode: '100644', type: 'blob', content: JSON.stringify(next[k], null, 1) + '\n' })) }) });
+  const who = { name: 'wabisabi-game', email: '350470642+wabisabi-game@users.noreply.github.com', date: new Date().toISOString() };
+  const commit = await gh('/git/commits', { method: 'POST', body: JSON.stringify({ message: 'targets: 収集対象を更新（アプリから）', tree: tree.sha, parents: [ref.object.sha], author: who, committer: who }) });
+  await gh('/git/refs/heads/main', { method: 'PATCH', body: JSON.stringify({ sha: commit.sha }) });
+  return { files, next };
+}
+
 /* ---------- 詳細 ---------- */
 function openDetail(id) {
   const e = find(id);
@@ -313,7 +404,7 @@ function openDetail(id) {
 }
 
 /* ---------- ルーティングと操作 ---------- */
-const VIEWS = { today: ['今やること', vToday], calendar: ['カレンダー', vCal], roadmap: ['ロードマップ', vRoad], skills: ['スキル', vSkills], communities: ['コミュニティ', vComm], scholarships: ['奨学金', vSchol], coverage: ['漏れチェック', vCov] };
+const VIEWS = { today: ['今やること', vToday], calendar: ['カレンダー', vCal], roadmap: ['ロードマップ', vRoad], skills: ['スキル', vSkills], communities: ['コミュニティ', vComm], scholarships: ['奨学金', vSchol], coverage: ['漏れチェック', vCov], targets: ['収集対象', vTargets] };
 function render() {
   const k = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'today';
   $('#tabs').innerHTML = Object.entries(VIEWS).map(([id, [n]]) => `<a href="#${id}" ${id === k ? 'aria-current="page"' : ''}>${n}</a>`).join('');
@@ -336,6 +427,10 @@ document.addEventListener('click', ev => {
   if (o) { ev.preventDefault(); return openDetail(o.dataset.open); }
   const g = ev.target.closest('[data-go]');
   if (g) { location.hash = g.dataset.go; return; }
+  const ti = ev.target.closest('[data-tg-ind]');
+  if (ti) { const g = UI.tg, k = ti.dataset.tgInd; g.industries = g.industries.includes(k) ? g.industries.filter(x => x !== k) : [...g.industries, k]; g.msg = ''; return render(); }
+  const tt = ev.target.closest('[data-tg-tag]');
+  if (tt) { UI.tg.tag = tt.dataset.tgTag; return render(); }
   const c = ev.target.closest('[data-chip]');
   if (c) { const set = c.dataset.chip === 'ind' ? UI.ind : UI.kind; set.has(c.dataset.k) ? set.delete(c.dataset.k) : set.add(c.dataset.k); return render(); }
   const a = ev.target.closest('[data-act]');
@@ -346,6 +441,20 @@ document.addEventListener('click', ev => {
   else if (act === 'ics') downloadICS();
   else if (act === 'seen') { S.data.lastSeen = T(); save(); render(); }
   else if (act === 'close') $('#detail').close();
+  else if (act === 'tg-settoken') { const v = $('#tg-token').value.trim(); if (v) { try { localStorage.setItem(TOKEN_KEY, v); } catch {} UI.tg.msg = 'トークンを保存しました。'; render(); } }
+  else if (act === 'tg-forget') { try { localStorage.removeItem(TOKEN_KEY); } catch {} UI.tg.msg = 'トークンを消しました。'; render(); }
+  else if (act === 'tg-reset') { UI.tg = null; render(); }
+  else if (act === 'tg-delcm') { UI.tg.newComms = UI.tg.newComms.filter(c => c.id !== a.dataset.id); render(); }
+  else if (act === 'tg-copy') { const r = draftResult(); const txt = JSON.stringify({ watchlist: r.watchlist, communities: r.communities, industries: r.profile.industries }, null, 1); navigator.clipboard.writeText(txt).then(() => { UI.tg.msg = 'コピーしました。Claude に貼れば反映できます。'; render(); }, () => { UI.tg.msg = 'コピーできませんでした。'; render(); }); }
+  else if (act === 'tg-save') {
+    a.disabled = true; $('#tg-msg').textContent = '保存しています…';
+    saveTargets().then(({ files, next }) => {
+      Object.assign(D, { watchlist: next.watchlist, communities: next.communities, profile: next.profile });
+      UI.tg = null; draftInit();
+      UI.tg.msg = files.length ? '保存しました。1〜2分でサイトに反映され、翌朝の収集から使われます。' : '最新のデータと同じだったので、保存するものはありませんでした。';
+      render();
+    }, e => { UI.tg.msg = '保存できませんでした：' + e.message; render(); });
+  }
   else if (act === 'backup') openBackup();
   else if (act === 'bk-copy') navigator.clipboard.writeText(backupText()).then(() => openBackup('コピーしました。もう一方の端末で貼り付けて読み込んでください。'), () => { openBackup(''); $('#bk-in').value = backupText(); $('#bk-in').select(); });
   else if (act === 'bk-file') { const a2 = document.createElement('a'); a2.href = URL.createObjectURL(new Blob([backupText()], { type: 'application/json' })); a2.download = `shukatsu-radar-backup-${T()}.json`; document.body.append(a2); a2.click(); a2.remove(); }
@@ -361,15 +470,30 @@ document.addEventListener('change', ev => {
   else if (t.dataset.act === 'showdone') { UI.showDone = t.checked; render(); }
   else if (t.dataset.act === 'showno') { UI.showNo = t.checked; render(); }
   else if (t.form?.id === 'proff') { S.data.profile[t.name] = t.value.trim(); save(); render(); }
+  else if (t.dataset.tgCo !== undefined) {
+    const g = UI.tg, c = { name: t.dataset.tgCo, industry: t.dataset.ind };
+    g.companies = t.checked ? [...g.companies, { ...c, aliases: [] }] : g.companies.filter(x => !L.sameCompany(x, { name: c.name, aliases: [] }) && !L.sameCompany({ name: c.name, aliases: (D.candidates.companies.find(k => k.name === c.name)?.aliases) || [] }, x));
+    g.msg = ''; render();
+  }
+  else if (t.dataset.tgCm) { UI.tg.watchComms[t.dataset.tgCm] = t.checked; UI.tg.msg = ''; render(); }
   else if (t.dataset.skill) { S.data.skill[t.dataset.skill] = +t.value; save(); }
   else if (t.id === 'bk-file' && t.files[0]) t.files[0].text().then(importBackup);
 });
 document.addEventListener('input', ev => {
   const t = ev.target;
+  if (t.id === 'tg-q') { UI.tg.q = t.value; render(); const i = $('#tg-q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); return; }
   if (t.dataset.note !== undefined) { S.data.notes[t.dataset.note] = t.value; save(); }
   if (t.dataset.skill) t.nextElementSibling.textContent = t.value + '%';
 });
 document.addEventListener('submit', ev => {
+  if (ev.target.id === 'tg-add' || ev.target.id === 'tg-addcm') {
+    ev.preventDefault();
+    const f = new FormData(ev.target), name = String(f.get('name')).trim(), g = UI.tg;
+    if (!name) return;
+    if (ev.target.id === 'tg-add') { if (!g.companies.some(x => L.sameCompany(x, { name }))) g.companies.push({ name, industry: f.get('ind'), aliases: [] }); }
+    else g.newComms.push({ id: 'my-' + Date.now().toString(36), name, operator: '', industries: [], target: '未確認', window: '未確認', status: 'estimated', url: '', note: 'アプリから追加。収集で詳細を調べる。', verifiedAt: T(), type: '自分で追加', watch: true });
+    g.msg = ''; return render();
+  }
   if (ev.target.id !== 'addf') return;
   ev.preventDefault();
   const f = new FormData(ev.target);
