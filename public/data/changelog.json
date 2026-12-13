@@ -68,5 +68,25 @@
   "summary": "業界に「海運」を追加し、日本郵船・商船三井・川崎汽船をウォッチ対象にした。",
   "added": [],
   "updated": []
+ },
+ {
+  "date": "2026-12-14",
+  "summary": "海運・コンサル・商社・デベロッパー・外資金融・IT・銀行・自動車の16社を確認。29卒向けの正式な募集は住友商事の9月インターン（就活サイト掲載）だけ見つかり、他は28卒実績からの推定。就活ルール29卒分は公式資料で未確認。修士向けのキーエンス財団給付奨学金を追加。",
+  "added": [
+   "sumitomo-handson-29",
+   "nyk-intern-29-watch",
+   "mol-intern-29-watch",
+   "kline-intern-29-watch",
+   "bain-winter-29-watch",
+   "keyence-master"
+  ],
+  "updated": [
+   "rule-29-reform",
+   "rule-29-official",
+   "expo-tokyo",
+   "sc-summer-1",
+   "nitori-grad",
+   "gs-academia"
+  ]
  }
 ]
