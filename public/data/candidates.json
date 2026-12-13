@@ -765,6 +765,21 @@
    "tags": [
     "alumni"
    ]
+  },
+  {
+   "name": "日本郵船",
+   "industry": "shipping",
+   "tags": []
+  },
+  {
+   "name": "商船三井",
+   "industry": "shipping",
+   "tags": []
+  },
+  {
+   "name": "川崎汽船",
+   "industry": "shipping",
+   "tags": []
   }
  ]
 }

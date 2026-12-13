@@ -56,7 +56,7 @@ WebFetch で開けないサイト（ネットワーク許可の外）があっ�
 - 日付は `YYYY-MM-DD`（日付まで確定）か `YYYY-MM`（月単位の目安）。期間は `start` と `end`、締切は `deadline`。
 - `events.json` の項目：`id`（英小文字・数字・ハイフン、例 `mitsubishi-corp-summer-2027`）、`title`、`org`（企業名。
   `watchlist.json` の `name` か `aliases` と同じ表記にすると漏れチェックに反映される）、`kind`（intern / selection / community / event / rule / milestone）、
-  `industries`（heavy=重工・航空宇宙 / consulting / finance / tech / shosha / developer / airline / jp / gov=官公庁・研究機関。全業界なら空配列）、`start` `end` `deadline`、
+  `industries`（heavy=重工・航空宇宙 / consulting / finance / tech / shosha / developer / airline / shipping=海運 / jp / gov=官公庁・研究機関。全業界なら空配列）、`start` `end` `deadline`、
   `status`、`skills`（`skills.json` の id）、`url`、`source`、`note`、`verifiedAt`、`addedAt`。
 - `skills` には、その選考で実際に問われるもの（ケース面接、コーディングテスト、英語面接、Webテストなど）を入れる。
   必要なスキルが `skills.json` になければ、`id`・`name`・`target`・`prepWeeks`・`why`・`how` を書いて追加してよい。
@@ -77,4 +77,5 @@ WebFetch で開けないサイト（ネットワーク許可の外）があっ�
 
 - 技術系のサマーインターン（修士1年の5〜7月が山）、ジョブマッチング・研究室訪問、**学校推薦**と自由応募の違いと時期。
 - 重工・航空宇宙：三菱重工・川崎重工・IHI・SUBARU・三菱電機・NEC・JAXA、宇宙ベンチャー。JAXA は独自の採用日程なので公式の採用ページで確かめる。
+- 海運（日本郵船・商船三井・川崎汽船）：陸上総合職（事務系・技術系）と海上職で選考が分かれるので、技術系の募集を区別して書く。
 - 理系院生向けの情報源（LabBase、TECH OFFER、アカリクなど）は、公開ページで読める範囲だけ参考にする。

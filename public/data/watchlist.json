@@ -477,6 +477,35 @@
   ]
  },
  {
+  "industry": "shipping",
+  "companies": [
+   {
+    "name": "日本郵船",
+    "aliases": [
+     "NYK",
+     "NYKライン"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "商船三井",
+    "aliases": [
+     "MOL",
+     "三井O.S.K.ライン"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "川崎汽船",
+    "aliases": [
+     "K LINE",
+     "“K” LINE"
+    ],
+    "lastChecked": null
+   }
+  ]
+ },
+ {
   "industry": "jp",
   "companies": [
    {

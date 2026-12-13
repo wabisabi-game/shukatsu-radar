@@ -3,7 +3,7 @@
 
 export const INDUSTRIES = {
   heavy: '重工・航空宇宙', consulting: '外資コンサル', finance: '外資金融', tech: 'IT・テック', shosha: '総合商社',
-  developer: 'デベロッパー', airline: 'エアライン', jp: '日系大手', gov: '官公庁・研究機関'
+  developer: 'デベロッパー', airline: 'エアライン', shipping: '海運', jp: '日系大手', gov: '官公庁・研究機関'
 };
 export const TAGS = { alumni: '工学系院卒の就職先', popular: '理系院生の関心が高い', space: '航空宇宙・宇宙' };
 export const KINDS = {
