@@ -31,5 +31,16 @@
    "graduation",
    "jasso-taiyo"
   ]
+ },
+ {
+  "date": "2026-12-14",
+  "summary": "就活ルール（29卒）の正式決定は未確認のまま。三菱重工の技術系インターンの28卒実績を追記し、吉田育英会の修士向け給付奨学金を追加。公式サイトの一部は取得できず未確認。",
+  "added": [
+   "mhi-intern-29-watch",
+   "yoshida-master21"
+  ],
+  "updated": [
+   "heavy-summer"
+  ]
  }
 ]

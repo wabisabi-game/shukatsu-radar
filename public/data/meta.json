@@ -1,11 +1,23 @@
 {
-  "lastRun": "2026-12-13",
-  "runBy": "initial-seed",
-  "schemaVersion": 1,
-  "sources": [
-    {"label":"外資就活ドットコム","url":"https://gaishishukatsu.com/"},
-    {"label":"時事通信（Yahoo!ニュース）","url":"https://news.yahoo.co.jp/"},
-    {"label":"日本学生支援機構（JASSO）","url":"https://www.jasso.go.jp/shogakukin/index.html"},
-    {"label":"キーエンス財団","url":"https://www.keyence-foundation.or.jp/"}
-  ]
+ "lastRun": "2026-12-14",
+ "runBy": "scheduled-collector",
+ "schemaVersion": 1,
+ "sources": [
+  {
+   "label": "外資就活ドットコム",
+   "url": "https://gaishishukatsu.com/"
+  },
+  {
+   "label": "時事通信（Yahoo!ニュース）",
+   "url": "https://news.yahoo.co.jp/"
+  },
+  {
+   "label": "日本学生支援機構（JASSO）",
+   "url": "https://www.jasso.go.jp/shogakukin/index.html"
+  },
+  {
+   "label": "キーエンス財団",
+   "url": "https://www.keyence-foundation.or.jp/"
+  }
+ ]
 }

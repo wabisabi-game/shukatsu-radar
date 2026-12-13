@@ -225,5 +225,34 @@
   "url": "https://www.jasso.go.jp/shogakukin/index.html",
   "note": "2024年度から始まった制度。申込時期と条件は収集で確かめる。",
   "verifiedAt": "2026-12-14"
+ },
+ {
+  "id": "yoshida-master21",
+  "name": "吉田育英会 マスター21（修士課程給与奨学金）",
+  "provider": "公益財団法人吉田育英会",
+  "type": "給付",
+  "amount": "修士課程2年間で合計約250万円（検索結果の紹介による）",
+  "grades": [
+   4,
+   5,
+   6
+  ],
+  "gradeAt": "2027-04",
+  "gpaMin": null,
+  "region": null,
+  "incomeNote": "",
+  "conditions": [
+   "自然科学系の修士課程進学予定者",
+   "修士入学前に予約採用",
+   "年齢制限などの細かい条件は要確認"
+  ],
+  "concurrent": "要確認",
+  "route": "大学経由",
+  "applyStart": "2027-01",
+  "applyEnd": "2027-03",
+  "status": "estimated",
+  "url": "",
+  "note": "募集要項は大学ごとに締切が異なるとされる。財団公式ページは取得できず未確認。在学校の奨学金窓口で要確認。 募集時期（2027年1〜3月）は推定で、日付は未確認。",
+  "verifiedAt": "2026-12-14"
  }
 ]
