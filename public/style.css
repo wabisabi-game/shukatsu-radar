@@ -18,7 +18,7 @@ main{max-width:1240px;margin:0 auto;padding:0 16px 80px}
 /* ヘッダーとタブ */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;max-width:1240px;margin:0 auto}
 .brand{font:800 26px/1 var(--cond);text-decoration:none;letter-spacing:.01em}
-.sync{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.sync{font-size:14px;font-weight:700;border:1px solid var(--line);border-radius:99px;padding:6px 14px;min-height:40px;white-space:nowrap;background:var(--bg);cursor:pointer}
 .sync.ok{color:var(--ink)}.sync.err{color:var(--warn);border-color:var(--warn)}
 .tabs{display:flex;gap:4px;padding:0 16px;max-width:1240px;margin:0 auto;border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--bg);z-index:5}
 .tabs a{flex:none;padding:12px 12px 10px;text-decoration:none;font-weight:700;font-size:15px;color:var(--mute);border-bottom:4px solid transparent;margin-bottom:-2px}

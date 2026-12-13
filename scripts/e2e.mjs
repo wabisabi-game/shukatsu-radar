@@ -15,7 +15,7 @@ try {
     const ctx = await browser.newContext({ viewport: vp, colorScheme: scheme, acceptDownloads: true, deviceScaleFactor: name === 'pc' ? 1 : 2 });
     const page = await ctx.newPage();
     page.on('pageerror', e => problems.push(`${name}: pageerror ${e.message}`));
-    page.on('console', m => { if (m.type() === 'error' && !/api\/state/.test(m.location().url)) problems.push(`${name}: console ${m.text()}`); });
+    page.on('console', m => { if (m.type() === 'error') problems.push(`${name}: console ${m.text()}`); });
     for (const v of views) {
       await page.goto(base + '#' + v);
       await page.waitForSelector('#view .sec, #view .hero', { timeout: 8000 });
@@ -62,7 +62,23 @@ try {
   const names = await page.locator('.card h3').allTextContents();
   if (names.some(n => n.includes('ジャパンドリーム'))) problems.push('ops: GPA 2.5 でもGPA3.0条件の奨学金が出る');
   await page.screenshot({ path: 'e2e-out/phone-scholarships-filled.png', fullPage: true });
+  // バックアップ：ファイルに書き出し → 別の端末（新しいコンテキスト）で貼り付けて読み込む
+  await page.click('[data-act=backup]'); await page.waitForSelector('dialog[open] [data-act=bk-file]');
+  await page.screenshot({ path: 'e2e-out/phone-backup.png' });
+  const [bk] = await Promise.all([page.waitForEvent('download'), page.click('[data-act=bk-file]')]);
+  const bkText = (await import('node:fs')).readFileSync(await bk.path(), 'utf8');
   await ctx.close();
+  const ctx2 = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const p2 = await ctx2.newPage();
+  p2.on('pageerror', e => problems.push(`import: pageerror ${e.message}`));
+  await p2.goto(base + '#calendar'); await p2.waitForSelector('.cal');
+  await p2.click('[data-act=backup]'); await p2.fill('#bk-in', bkText); await p2.click('[data-act=bk-load]');
+  if (!(await p2.locator('dialog .flag').textContent()).includes('読み込みました')) problems.push('import: 読み込みに失敗');
+  await p2.click('dialog [data-act=close]'); await p2.waitForTimeout(300);
+  if (!(await p2.locator('.cal .c', { hasText: 'OB訪問' }).count())) problems.push('import: 読み込んだ予定がカレンダーに出ない');
+  await p2.click('[data-act=backup]'); await p2.fill('#bk-in', 'こわれた文字列'); await p2.click('[data-act=bk-load]');
+  if (!(await p2.locator('dialog .flag').textContent()).includes('読み込めません')) problems.push('import: 壊れた入力を受け付けた');
+  await ctx2.close();
 } finally {
   await browser.close(); srv.kill();
 }

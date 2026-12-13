@@ -1,8 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as L from '../public/logic.js';
-import { handleState } from '../server/state.js';
-import { generateKeyPairSync, createSign } from 'node:crypto';
 
 const T = '2026-12-13';
 
@@ -97,42 +95,4 @@ test('fmt', () => {
   assert.equal(L.fmt('2027-01-17'), '2027年1月17日(日)');
   assert.equal(L.fmt('2027-02'), '2027年2月');
   assert.equal(L.fmtRange({ start: '2027-02', end: '2027-03' }), '2027年2月 〜 3月');
-});
-
-// Worker の同期 API（KV はメモリ、Access の JWT はテスト用の鍵で作る）
-const kv = () => { const m = new Map(); return { get: async k => m.get(k) ?? null, put: async (k, v) => void m.set(k, v) }; };
-const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
-const jwk = { ...publicKey.export({ format: 'jwk' }), kid: 'k1', alg: 'RS256' };
-const fetcher = async () => new Response(JSON.stringify({ keys: [jwk] }));
-const b64u = o => Buffer.from(typeof o === 'string' ? o : JSON.stringify(o)).toString('base64url');
-const jwt = (claims, key = privateKey) => {
-  const h = b64u({ alg: 'RS256', kid: 'k1' }), p = b64u(claims);
-  return `${h}.${p}.${createSign('RSA-SHA256').update(`${h}.${p}`).sign(key).toString('base64url')}`;
-};
-const ENV = () => ({ STATE: kv(), ACCESS_TEAM: 'team', ACCESS_AUD: 'aud1', OWNER_EMAIL: 'me@example.com' });
-const good = { email: 'ME@example.com', aud: ['aud1'], iss: 'https://team.cloudflareaccess.com', exp: Date.now() / 1000 + 600 };
-const req = (method, body, token) => new Request('https://x/api/state', { method, headers: { 'content-type': 'application/json', ...(token ? { 'Cf-Access-Jwt-Assertion': token } : {}) }, body: body && JSON.stringify(body) });
-
-test('同期API：本人のログインなら保存でき、版が古いと409', async () => {
-  const env = ENV(), t = jwt(good);
-  let r = await handleState(req('GET', null, t), env, fetcher);
-  assert.deepEqual(await r.json(), { rev: 0, data: {} });
-  r = await handleState(req('PUT', { rev: 0, data: { status: { a: 'applied' } } }, t), env, fetcher);
-  assert.equal((await r.json()).rev, 1);
-  r = await handleState(req('PUT', { rev: 0, data: {} }, t), env, fetcher);
-  assert.equal(r.status, 409);
-  assert.deepEqual((await r.json()).data, { status: { a: 'applied' } });
-});
-
-test('同期API：ログインなし・他人・期限切れ・偽の署名・別アプリは403', async () => {
-  const env = ENV();
-  const other = generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey;
-  for (const t of [null, jwt({ ...good, email: 'x@example.com' }), jwt({ ...good, exp: 1 }), jwt(good, other), jwt({ ...good, aud: ['zzz'] }), jwt({ ...good, iss: 'https://evil.cloudflareaccess.com' }), 'a.b.c']) {
-    assert.equal((await handleState(req('GET', null, t), env, fetcher)).status, 403);
-  }
-});
-
-test('同期API：Access 未設定なら503、KVなしは501', async () => {
-  assert.equal((await handleState(req('GET', null, jwt(good)), { STATE: kv() }, fetcher)).status, 503);
-  assert.equal((await handleState(req('GET'), {}, fetcher)).status, 501);
 });

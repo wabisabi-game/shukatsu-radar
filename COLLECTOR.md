@@ -6,6 +6,8 @@
 
 ## 1回の実行でやること
 
+0. 最初に `git config user.name wabisabi-game` と `git config user.email 350470642+wabisabi-game@users.noreply.github.com` を実行する
+   （このリポジトリのコミットはこの名前で行う。ほかの名前やメールアドレスでコミットしない）。
 1. `public/data/` の全ファイルと `profile.json` を読む。今日の日付を `date +%F`（Asia/Tokyo）で確かめる。
 2. **ルール・制度の確認**：「就活ルール 2029年卒」「就職・採用活動日程 関係省庁連絡会議」などで検索し、正式発表や変更があれば
    `rule-*` の予定を更新する（正式発表なら政府・内閣官房・経団連などの一次資料を出典にして `status: "confirmed"`）。

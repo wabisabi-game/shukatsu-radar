@@ -7,8 +7,7 @@ const FILES = ['profile', 'events', 'communities', 'skills', 'scholarships', 'wa
 const LS = 'shukatsu-radar-state';
 const D = {};
 const blank = () => ({ status: {}, notes: {}, skill: {}, profile: { grade: '', gpa: '', pref: '' }, lastSeen: null, custom: [] });
-let S = { rev: 0, data: blank(), dirty: false };
-let sync = 'local';
+let S = { data: blank() };
 const UI = { month: null, ind: new Set(), kind: new Set(), showDone: false, showNo: false };
 
 const T = () => L.todayStr();
@@ -17,10 +16,16 @@ const all = () => [...D.events, ...S.data.custom];
 const find = id => all().find(e => e.id === id);
 const indName = i => L.INDUSTRIES[i] || i;
 
-/* ---------- 保存と同期 ---------- */
+/* ---------- 保存（この端末の中だけ。サーバーには送らない） ---------- */
 function persist() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} }
-function merge(server = {}, local = {}) {
-  const s = { ...blank(), ...server }, l = { ...blank(), ...local };
+function initState() {
+  try { const l = JSON.parse(localStorage.getItem(LS) || 'null'); if (l?.data) S = { data: { ...blank(), ...l.data } }; } catch {}
+  navigator.storage?.persist?.().catch(() => {});
+}
+function save() { S.data.savedAt = new Date().toISOString(); persist(); }
+// バックアップを読み込むときは、読み込んだ側の内容を優先して今の内容と合わせる
+function merge(cur = {}, inc = {}) {
+  const s = { ...blank(), ...cur }, l = { ...blank(), ...inc };
   const ids = new Set(l.custom.map(c => c.id));
   return {
     status: { ...s.status, ...l.status }, notes: { ...s.notes, ...l.notes }, skill: { ...s.skill, ...l.skill },
@@ -29,48 +34,28 @@ function merge(server = {}, local = {}) {
     custom: [...s.custom.filter(c => !ids.has(c.id)), ...l.custom]
   };
 }
-function setSync(v) {
-  sync = v;
-  const el = $('#sync');
-  el.textContent = v === 'remote' ? 'PC・スマホ同期中' : v === 'error' ? '同期できていません' : 'この端末だけに保存';
-  el.className = 'sync ' + (v === 'remote' ? 'ok' : v === 'error' ? 'err' : '');
+const backupText = () => JSON.stringify({ app: 'shukatsu-radar', v: 1, exportedAt: new Date().toISOString(), data: S.data });
+function openBackup(msg = '') {
+  $('#d-body').innerHTML = `<button class="btn sm d-close" data-act="close">閉じる</button>
+    <h3 id="d-title">バックアップと引っ越し</h3>
+    <p>自分の状況・メモ・追加した予定・奨学金用の入力は、<b>この端末のブラウザの中だけ</b>に保存されています。
+      PCとスマホで同じ内容を使うときや、機種変更の前に、ここで書き出して、もう一方で読み込んでください。</p>
+    <p class="note">iPhone では、ホーム画面に追加して使うと保存が消えにくくなります。</p>
+    <div class="bar-ctl"><button class="btn pri" data-act="bk-copy">コピーする</button><button class="btn" data-act="bk-file">ファイルに保存</button></div>
+    <label class="f">読み込む（書き出した内容を貼り付けるか、ファイルを選ぶ）<textarea id="bk-in" placeholder='{"app":"shukatsu-radar", ...}'></textarea></label>
+    <div class="bar-ctl"><input type="file" id="bk-file" accept=".json,application/json"><button class="btn" data-act="bk-load">貼り付けた内容を読み込む</button></div>
+    <p class="flag" role="status">${esc(msg)}</p>`;
+  const dlg = $('#detail');
+  if (!dlg.open) dlg.showModal();
 }
-async function pull() {
+function importBackup(text) {
   try {
-    const r = await fetch('api/state', { cache: 'no-store' });
-    if (!r.ok || !(r.headers.get('content-type') || '').includes('json')) return null;
-    return await r.json();
-  } catch { return null; }
+    const j = JSON.parse(text);
+    if (j?.app !== 'shukatsu-radar' || typeof j.data !== 'object') throw 0;
+    S.data = merge(S.data, j.data); save();
+    openBackup(`読み込みました（${j.exportedAt ? L.fmt(j.exportedAt.slice(0, 10)) + 'に書き出したもの' : ''}）。`);
+  } catch { openBackup('読み込めませんでした。書き出した内容をそのまま貼り付けてください。'); }
 }
-async function initState() {
-  try { const l = JSON.parse(localStorage.getItem(LS) || 'null'); if (l?.data) S = { rev: l.rev || 0, data: { ...blank(), ...l.data }, dirty: !!l.dirty }; } catch {}
-  const j = await pull();
-  if (!j) return setSync('local');
-  setSync('remote');
-  if (S.dirty) { S = { rev: j.rev, data: merge(j.data, S.data), dirty: true }; push(); }
-  else S = { rev: j.rev, data: { ...blank(), ...j.data }, dirty: false };
-  persist();
-}
-let timer;
-function save() {
-  S.dirty = true; persist();
-  clearTimeout(timer); timer = setTimeout(push, 700);
-}
-async function push(retry = true) {
-  if (sync === 'local') return;
-  try {
-    const r = await fetch('api/state', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ rev: S.rev, data: S.data }) });
-    if (r.ok) { const j = await r.json(); S.rev = j.rev; S.dirty = false; persist(); setSync('remote'); }
-    else if (r.status === 409 && retry) { const cur = await r.json(); S.rev = cur.rev; S.data = merge(cur.data, S.data); persist(); return push(false); }
-    else setSync('error');
-  } catch { setSync('error'); }
-}
-document.addEventListener('visibilitychange', async () => {
-  if (document.visibilityState !== 'visible' || sync === 'local') return;
-  if (S.dirty) return push();
-  const j = await pull();
-  if (j && j.rev !== S.rev && !$('#detail').open) { S = { rev: j.rev, data: { ...blank(), ...j.data }, dirty: false }; persist(); setSync('remote'); render(); }
-});
 
 /* ---------- 部品 ---------- */
 const badge = s => `<span class="st st-${esc(s)}">${esc(L.STATUS[s] || s)}</span>`;
@@ -361,6 +346,10 @@ document.addEventListener('click', ev => {
   else if (act === 'ics') downloadICS();
   else if (act === 'seen') { S.data.lastSeen = T(); save(); render(); }
   else if (act === 'close') $('#detail').close();
+  else if (act === 'backup') openBackup();
+  else if (act === 'bk-copy') navigator.clipboard.writeText(backupText()).then(() => openBackup('コピーしました。もう一方の端末で貼り付けて読み込んでください。'), () => { openBackup(''); $('#bk-in').value = backupText(); $('#bk-in').select(); });
+  else if (act === 'bk-file') { const a2 = document.createElement('a'); a2.href = URL.createObjectURL(new Blob([backupText()], { type: 'application/json' })); a2.download = `shukatsu-radar-backup-${T()}.json`; document.body.append(a2); a2.click(); a2.remove(); }
+  else if (act === 'bk-load') importBackup($('#bk-in').value);
   else if (act === 'del') { S.data.custom = S.data.custom.filter(e => e.id !== a.dataset.id); delete S.data.status[a.dataset.id]; delete S.data.notes[a.dataset.id]; save(); $('#detail').close(); render(); }
 });
 document.addEventListener('keydown', ev => {
@@ -373,6 +362,7 @@ document.addEventListener('change', ev => {
   else if (t.dataset.act === 'showno') { UI.showNo = t.checked; render(); }
   else if (t.form?.id === 'proff') { S.data.profile[t.name] = t.value.trim(); save(); render(); }
   else if (t.dataset.skill) { S.data.skill[t.dataset.skill] = +t.value; save(); }
+  else if (t.id === 'bk-file' && t.files[0]) t.files[0].text().then(importBackup);
 });
 document.addEventListener('input', ev => {
   const t = ev.target;
@@ -401,6 +391,7 @@ $('#detail').addEventListener('close', render);
     $('#view').innerHTML = `<p class="empty">データを読み込めませんでした（${esc(e.message)}）。再読み込みしてください。</p>`;
     return;
   }
-  await initState();
+  initState();
   render();
 })();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
