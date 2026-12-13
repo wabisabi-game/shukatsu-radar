@@ -1,8 +1,16 @@
 {
-  "gradYear": 2029,
-  "gradeNow": 2,
-  "industries": ["consulting", "finance", "tech", "shosha", "developer", "media", "airline", "jp"],
-  "university": "",
-  "prefecture": "",
-  "note": "university と prefecture を入れると、定期収集が大学独自・自治体の奨学金も探す。GPA や世帯の情報はここに書かず、アプリの奨学金タブ（端末とサーバーの自分専用領域）に入れる。"
+ "gradYear": 2029,
+ "gradeNow": 4,
+ "industries": [
+  "heavy",
+  "consulting",
+  "finance",
+  "tech",
+  "shosha",
+  "developer",
+  "airline",
+  "jp"
+ ],
+ "note": "大学名・専攻・研究室名・成績・家計はこの公開リポジトリに書かない。定期収集タスクの非公開の設定にだけ置く。",
+ "stage": "学部4年。2027年4月に修士へ進学し、2029年3月に修了予定（院卒の29卒）。理系（工学）。"
 }

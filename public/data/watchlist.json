@@ -1,90 +1,538 @@
 [
-  {"industry":"consulting","companies":[
-    {"name":"マッキンゼー・アンド・カンパニー","aliases":["マッキンゼー","McKinsey"],"lastChecked":null},
-    {"name":"ボストン コンサルティング グループ","aliases":["BCG","ボストンコンサルティンググループ"],"lastChecked":null},
-    {"name":"ベイン・アンド・カンパニー","aliases":["ベイン","Bain"],"lastChecked":null},
-    {"name":"A.T. カーニー","aliases":["カーニー","Kearney"],"lastChecked":null},
-    {"name":"PwCコンサルティング（Strategy&）","aliases":["Strategy&","PwCコンサルティング"],"lastChecked":null},
-    {"name":"ローランド・ベルガー","aliases":["Roland Berger"],"lastChecked":null},
-    {"name":"アーサー・ディ・リトル","aliases":["ADL"],"lastChecked":null},
-    {"name":"アクセンチュア","aliases":["Accenture"],"lastChecked":null},
-    {"name":"デロイト トーマツ コンサルティング","aliases":["デロイト","DTC"],"lastChecked":null},
-    {"name":"KPMGコンサルティング","aliases":["KPMG"],"lastChecked":null},
-    {"name":"EYストラテジー・アンド・コンサルティング","aliases":["EY"],"lastChecked":null},
-    {"name":"アビームコンサルティング","aliases":["アビーム"],"lastChecked":null},
-    {"name":"ベイカレント","aliases":["ベイカレント・コンサルティング"],"lastChecked":null},
-    {"name":"経営共創基盤（IGPI）","aliases":["IGPI"],"lastChecked":null},
-    {"name":"コーポレイト ディレクション（CDI）","aliases":["CDI"],"lastChecked":null}
-  ]},
-  {"industry":"finance","companies":[
-    {"name":"ゴールドマン・サックス","aliases":["GS"],"lastChecked":null},
-    {"name":"モルガン・スタンレー","aliases":["MS","モルガン・スタンレーMUFG証券"],"lastChecked":null},
-    {"name":"JPモルガン","aliases":["J.P.モルガン"],"lastChecked":null},
-    {"name":"バンク・オブ・アメリカ","aliases":["BofA"],"lastChecked":null},
-    {"name":"シティグループ","aliases":["シティ"],"lastChecked":null},
-    {"name":"バークレイズ","aliases":["Barclays"],"lastChecked":null},
-    {"name":"UBS","aliases":["UBSグループ"],"lastChecked":null},
-    {"name":"ブラックロック・ジャパン","aliases":["ブラックロック"],"lastChecked":null},
-    {"name":"野村證券","aliases":["野村"],"lastChecked":null},
-    {"name":"みずほ証券","aliases":[],"lastChecked":null},
-    {"name":"SMBC日興証券","aliases":[],"lastChecked":null},
-    {"name":"大和証券","aliases":[],"lastChecked":null}
-  ]},
-  {"industry":"tech","companies":[
-    {"name":"Google","aliases":["グーグル"],"lastChecked":null},
-    {"name":"Amazon","aliases":["アマゾン","AWS"],"lastChecked":null},
-    {"name":"Microsoft","aliases":["マイクロソフト"],"lastChecked":null},
-    {"name":"メルカリ","aliases":[],"lastChecked":null},
-    {"name":"LINEヤフー","aliases":[],"lastChecked":null},
-    {"name":"サイバーエージェント","aliases":[],"lastChecked":null},
-    {"name":"DeNA","aliases":["ディー・エヌ・エー"],"lastChecked":null},
-    {"name":"楽天グループ","aliases":["楽天"],"lastChecked":null},
-    {"name":"リクルート","aliases":[],"lastChecked":null},
-    {"name":"ソニーグループ","aliases":["ソニー"],"lastChecked":null},
-    {"name":"Preferred Networks","aliases":["PFN"],"lastChecked":null},
-    {"name":"NTTデータ","aliases":[],"lastChecked":null}
-  ]},
-  {"industry":"shosha","companies":[
-    {"name":"三菱商事","aliases":[],"lastChecked":null},
-    {"name":"三井物産","aliases":[],"lastChecked":null},
-    {"name":"伊藤忠商事","aliases":["伊藤忠"],"lastChecked":null},
-    {"name":"住友商事","aliases":[],"lastChecked":null},
-    {"name":"丸紅","aliases":[],"lastChecked":null},
-    {"name":"豊田通商","aliases":[],"lastChecked":null},
-    {"name":"双日","aliases":[],"lastChecked":null}
-  ]},
-  {"industry":"developer","companies":[
-    {"name":"三井不動産","aliases":[],"lastChecked":null},
-    {"name":"三菱地所","aliases":[],"lastChecked":null},
-    {"name":"住友不動産","aliases":[],"lastChecked":null},
-    {"name":"東急不動産","aliases":[],"lastChecked":null},
-    {"name":"野村不動産","aliases":[],"lastChecked":null},
-    {"name":"森ビル","aliases":[],"lastChecked":null}
-  ]},
-  {"industry":"media","companies":[
-    {"name":"電通","aliases":[],"lastChecked":null},
-    {"name":"博報堂","aliases":["博報堂DYホールディングス"],"lastChecked":null},
-    {"name":"日本テレビ","aliases":["日本テレビ放送網"],"lastChecked":null},
-    {"name":"TBSテレビ","aliases":["TBS"],"lastChecked":null},
-    {"name":"フジテレビ","aliases":["フジテレビジョン"],"lastChecked":null},
-    {"name":"テレビ朝日","aliases":[],"lastChecked":null},
-    {"name":"テレビ東京","aliases":[],"lastChecked":null}
-  ]},
-  {"industry":"airline","companies":[
-    {"name":"全日本空輸(ANA)","aliases":["ANA","全日本空輸"],"lastChecked":null},
-    {"name":"日本航空(JAL)","aliases":["JAL","日本航空"],"lastChecked":null},
-    {"name":"ジェイエア","aliases":["J-AIR"],"lastChecked":null},
-    {"name":"ANAウイングス","aliases":[],"lastChecked":null},
-    {"name":"スカイマーク","aliases":[],"lastChecked":null}
-  ]},
-  {"industry":"jp","companies":[
-    {"name":"三菱UFJ銀行","aliases":["MUFG"],"lastChecked":null},
-    {"name":"三井住友銀行","aliases":["SMBC"],"lastChecked":null},
-    {"name":"日本政策投資銀行","aliases":["DBJ"],"lastChecked":null},
-    {"name":"日本銀行","aliases":["日銀"],"lastChecked":null},
-    {"name":"東京海上日動火災保険","aliases":["東京海上日動"],"lastChecked":null},
-    {"name":"東海旅客鉄道（JR東海）","aliases":["JR東海"],"lastChecked":null},
-    {"name":"トヨタ自動車","aliases":["トヨタ"],"lastChecked":null},
-    {"name":"キーエンス","aliases":[],"lastChecked":null}
-  ]}
+ {
+  "industry": "heavy",
+  "companies": [
+   {
+    "name": "三菱重工業",
+    "aliases": [
+     "三菱重工",
+     "MHI"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "川崎重工業",
+    "aliases": [
+     "川崎重工"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "IHI",
+    "aliases": [],
+    "lastChecked": null
+   },
+   {
+    "name": "SUBARU",
+    "aliases": [
+     "スバル"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "三菱電機",
+    "aliases": [],
+    "lastChecked": null
+   },
+   {
+    "name": "NEC",
+    "aliases": [
+     "日本電気"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "宇宙航空研究開発機構（JAXA）",
+    "aliases": [
+     "JAXA"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "アストロスケール",
+    "aliases": [
+     "Astroscale"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "ispace",
+    "aliases": [],
+    "lastChecked": null
+   },
+   {
+    "name": "Synspective",
+    "aliases": [
+     "シンスペクティブ"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "iQPS",
+    "aliases": [
+     "QPS研究所"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "インターステラテクノロジズ",
+    "aliases": [],
+    "lastChecked": null
+   }
+  ]
+ },
+ {
+  "industry": "consulting",
+  "companies": [
+   {
+    "name": "マッキンゼー・アンド・カンパニー",
+    "aliases": [
+     "マッキンゼー",
+     "McKinsey"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "ボストン コンサルティング グループ",
+    "aliases": [
+     "BCG",
+     "ボストンコンサルティンググループ"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "ベイン・アンド・カンパニー",
+    "aliases": [
+     "ベイン",
+     "Bain"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "A.T. カーニー",
+    "aliases": [
+     "カーニー",
+     "Kearney"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "PwCコンサルティング（Strategy&）",
+    "aliases": [
+     "Strategy&",
+     "PwCコンサルティング"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "ローランド・ベルガー",
+    "aliases": [
+     "Roland Berger"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "アーサー・ディ・リトル",
+    "aliases": [
+     "ADL"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "アクセンチュア",
+    "aliases": [
+     "Accenture"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "デロイト トーマツ コンサルティング",
+    "aliases": [
+     "デロイト",
+     "DTC"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "KPMGコンサルティング",
+    "aliases": [
+     "KPMG"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "EYストラテジー・アンド・コンサルティング",
+    "aliases": [
+     "EY"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "アビームコンサルティング",
+    "aliases": [
+     "アビーム"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "ベイカレント",
+    "aliases": [
+     "ベイカレント・コンサルティング"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "経営共創基盤（IGPI）",
+    "aliases": [
+     "IGPI"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "コーポレイト ディレクション（CDI）",
+    "aliases": [
+     "CDI"
+    ],
+    "lastChecked": null
+   }
+  ]
+ },
+ {
+  "industry": "finance",
+  "companies": [
+   {
+    "name": "ゴールドマン・サックス",
+    "aliases": [
+     "GS"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "モルガン・スタンレー",
+    "aliases": [
+     "MS",
+     "モルガン・スタンレーMUFG証券"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "JPモルガン",
+    "aliases": [
+     "J.P.モルガン"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "バンク・オブ・アメリカ",
+    "aliases": [
+     "BofA"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "シティグループ",
+    "aliases": [
+     "シティ"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "バークレイズ",
+    "aliases": [
+     "Barclays"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "UBS",
+    "aliases": [
+     "UBSグループ"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "ブラックロック・ジャパン",
+    "aliases": [
+     "ブラックロック"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "野村證券",
+    "aliases": [
+     "野村"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "みずほ証券",
+    "aliases": [],
+    "lastChecked": null
+   },
+   {
+    "name": "SMBC日興証券",
+    "aliases": [],
+    "lastChecked": null
+   },
+   {
+    "name": "大和証券",
+    "aliases": [],
+    "lastChecked": null
+   }
+  ]
+ },
+ {
+  "industry": "tech",
+  "companies": [
+   {
+    "name": "Google",
+    "aliases": [
+     "グーグル"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "Amazon",
+    "aliases": [
+     "アマゾン",
+     "AWS"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "Microsoft",
+    "aliases": [
+     "マイクロソフト"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "メルカリ",
+    "aliases": [],
+    "lastChecked": null
+   },
+   {
+    "name": "LINEヤフー",
+    "aliases": [],
+    "lastChecked": null
+   },
+   {
+    "name": "サイバーエージェント",
+    "aliases": [],
+    "lastChecked": null
+   },
+   {
+    "name": "DeNA",
+    "aliases": [
+     "ディー・エヌ・エー"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "楽天グループ",
+    "aliases": [
+     "楽天"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "リクルート",
+    "aliases": [],
+    "lastChecked": null
+   },
+   {
+    "name": "ソニーグループ",
+    "aliases": [
+     "ソニー"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "Preferred Networks",
+    "aliases": [
+     "PFN"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "NTTデータ",
+    "aliases": [],
+    "lastChecked": null
+   }
+  ]
+ },
+ {
+  "industry": "shosha",
+  "companies": [
+   {
+    "name": "三菱商事",
+    "aliases": [],
+    "lastChecked": null
+   },
+   {
+    "name": "三井物産",
+    "aliases": [],
+    "lastChecked": null
+   },
+   {
+    "name": "伊藤忠商事",
+    "aliases": [
+     "伊藤忠"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "住友商事",
+    "aliases": [],
+    "lastChecked": null
+   },
+   {
+    "name": "丸紅",
+    "aliases": [],
+    "lastChecked": null
+   },
+   {
+    "name": "豊田通商",
+    "aliases": [],
+    "lastChecked": null
+   },
+   {
+    "name": "双日",
+    "aliases": [],
+    "lastChecked": null
+   }
+  ]
+ },
+ {
+  "industry": "developer",
+  "companies": [
+   {
+    "name": "三井不動産",
+    "aliases": [],
+    "lastChecked": null
+   },
+   {
+    "name": "三菱地所",
+    "aliases": [],
+    "lastChecked": null
+   },
+   {
+    "name": "住友不動産",
+    "aliases": [],
+    "lastChecked": null
+   },
+   {
+    "name": "東急不動産",
+    "aliases": [],
+    "lastChecked": null
+   },
+   {
+    "name": "野村不動産",
+    "aliases": [],
+    "lastChecked": null
+   },
+   {
+    "name": "森ビル",
+    "aliases": [],
+    "lastChecked": null
+   }
+  ]
+ },
+ {
+  "industry": "airline",
+  "companies": [
+   {
+    "name": "全日本空輸(ANA)",
+    "aliases": [
+     "ANA",
+     "全日本空輸"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "日本航空(JAL)",
+    "aliases": [
+     "JAL",
+     "日本航空"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "ジェイエア",
+    "aliases": [
+     "J-AIR"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "ANAウイングス",
+    "aliases": [],
+    "lastChecked": null
+   },
+   {
+    "name": "スカイマーク",
+    "aliases": [],
+    "lastChecked": null
+   }
+  ]
+ },
+ {
+  "industry": "jp",
+  "companies": [
+   {
+    "name": "三菱UFJ銀行",
+    "aliases": [
+     "MUFG"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "三井住友銀行",
+    "aliases": [
+     "SMBC"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "日本政策投資銀行",
+    "aliases": [
+     "DBJ"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "日本銀行",
+    "aliases": [
+     "日銀"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "東京海上日動火災保険",
+    "aliases": [
+     "東京海上日動"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "東海旅客鉄道（JR東海）",
+    "aliases": [
+     "JR東海"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "トヨタ自動車",
+    "aliases": [
+     "トヨタ"
+    ],
+    "lastChecked": null
+   },
+   {
+    "name": "キーエンス",
+    "aliases": [],
+    "lastChecked": null
+   }
+  ]
+ }
 ]

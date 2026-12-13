@@ -1,3 +1,35 @@
 [
-  {"date":"2026-12-13","summary":"初期データを投入。29卒の就活ルール見直し報道、外資就活Expo、業界別の募集時期（28卒の実績からの推定）、選抜コミュニティ7件、奨学金5件。","added":["rule-29-reform","rule-29-official","expo-tokyo","expo-kansai","sc-summer-1","ib-first","keyence-ouen","japandream-abroad"],"updated":[]}
+ {
+  "date": "2026-12-13",
+  "summary": "初期データを投入。29卒の就活ルール見直し報道、外資就活Expo、業界別の募集時期（28卒の実績からの推定）、選抜コミュニティ7件、奨学金5件。",
+  "added": [
+   "rule-29-reform",
+   "rule-29-official",
+   "expo-tokyo",
+   "expo-kansai",
+   "sc-summer-1",
+   "ib-first",
+   "keyence-ouen",
+   "japandream-abroad"
+  ],
+  "updated": []
+ },
+ {
+  "date": "2026-12-14",
+  "summary": "院卒29卒（2027年4月に修士進学）向けに見直し。重工・航空宇宙を追加し、広告・テレビを外した。技術系のインターン・学校推薦・研究概要の準備と、大学院向けの奨学金3件を追加。",
+  "added": [
+   "heavy-summer",
+   "heavy-recommend",
+   "ms-research-pitch",
+   "grad-entry",
+   "jasso-grad-yoyaku",
+   "jasso-grad-zaigaku",
+   "jasso-atobarai"
+  ],
+  "updated": [
+   "jp-selection-open",
+   "graduation",
+   "jasso-taiyo"
+  ]
+ }
 ]

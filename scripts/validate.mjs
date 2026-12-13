@@ -82,6 +82,15 @@ if (profile && !Number.isInteger(profile.gradYear)) err('profile.json', '-', 'gr
 for (const c of changelog || []) if (!ymd(c.date) || !c.summary) err('changelog.json', c.date, 'date と summary が必要');
 if (meta && !ymd(meta.lastRun)) err('meta.json', '-', 'lastRun は YYYY-MM-DD');
 
+// 公開リポジトリに個人を特定できる語が混ざっていないか（語のリストは非公開の定期タスク側から環境変数で渡す）
+if (process.env.PRIVATE_TERMS) {
+  const re = new RegExp(process.env.PRIVATE_TERMS, 'i');
+  for (const f of ['events.json', 'skills.json', 'communities.json', 'scholarships.json', 'watchlist.json', 'profile.json', 'changelog.json', 'meta.json']) {
+    const m = readFileSync(new URL(f, dir), 'utf8').match(re);
+    if (m) errors.push(`${f}: 公開してはいけない語が入っている（${m[0].length}文字の語）。一般的な表現に書き換えること`);
+  }
+}
+
 if (errors.length) {
   console.error(`NG: ${errors.length}件\n` + errors.map(e => ' - ' + e).join('\n'));
   process.exit(1);

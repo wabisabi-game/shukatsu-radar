@@ -3,7 +3,7 @@
 
 export const INDUSTRIES = {
   consulting: '外資コンサル', finance: '外資金融', tech: 'IT・テック', shosha: '総合商社',
-  developer: 'デベロッパー', media: '広告・テレビ', airline: 'エアライン', jp: '日系大手'
+  heavy: '重工・航空宇宙', developer: 'デベロッパー', airline: 'エアライン', jp: '日系大手'
 };
 export const KINDS = {
   intern: 'インターン', selection: '本選考', community: '選抜コミュニティ',
@@ -91,6 +91,9 @@ export function coverage(watch, events) {
   }));
 }
 
+// 学年は 1〜4 が学部、5・6 が修士1・2年
+export const gradeLabel = g => (g <= 4 ? `学部${g}年` : `修士${g - 4}年`);
+
 // 年度（4月始まり）
 const fy = d => (d.getMonth() >= 3 ? d.getFullYear() : d.getFullYear() - 1);
 export function gradeAt(gradeNow, when, t) {
@@ -103,7 +106,7 @@ export function eligibility(s, prof, t) {
   let no = false, check = false;
   if (s.grades?.length && prof.grade) {
     const g = gradeAt(+prof.grade, s.gradeAt || s.applyStart || s.applyEnd, t);
-    if (!s.grades.includes(g)) { no = true; why.push(`${s.gradeAt || s.applyStart}時点で${g}年（対象は${s.grades.join('・')}年）`); }
+    if (!s.grades.includes(g)) { no = true; why.push(`${fmt(s.gradeAt || s.applyStart)}時点で${gradeLabel(g)}（対象は${s.grades.map(gradeLabel).join('・')}）`); }
   }
   if (s.gpaMin != null) {
     if (prof.gpa === '' || prof.gpa == null) { check = true; why.push(`GPA ${s.gpaMin}以上が条件`); }

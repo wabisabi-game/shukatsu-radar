@@ -6,7 +6,7 @@ const https = u => (/^https:\/\/[^\s"<>]+$/.test(u || '') ? u : '');
 const FILES = ['profile', 'events', 'communities', 'skills', 'scholarships', 'watchlist', 'changelog', 'meta'];
 const LS = 'shukatsu-radar-state';
 const D = {};
-const blank = () => ({ status: {}, notes: {}, skill: {}, profile: { grade: '', gpa: '', pref: '' }, lastSeen: null, custom: [] });
+const blank = () => ({ status: {}, notes: {}, skill: {}, profile: { grade: '4', gpa: '', pref: '' }, lastSeen: null, custom: [] });
 let S = { data: blank() };
 const UI = { month: null, ind: new Set(), kind: new Set(), showDone: false, showNo: false };
 
@@ -247,7 +247,7 @@ function vSchol() {
   return `<section class="sec"><h2>奨学金の条件と期限</h2>
     <p class="note">ここに入れた内容は、この端末と自分専用のサーバー領域にだけ保存され、データのリポジトリには入りません。</p>
     <form class="form" id="proff" style="margin:12px 0 20px">
-      <label class="f">今の学年<select name="grade"><option value="">未設定</option>${[1, 2, 3, 4].map(g => `<option ${+p.grade === g ? 'selected' : ''}>${g}</option>`).join('')}</select></label>
+      <label class="f">今の学年<select name="grade"><option value="">未設定</option>${[1, 2, 3, 4, 5, 6].map(g => `<option value="${g}" ${+p.grade === g ? 'selected' : ''}>${L.gradeLabel(g)}</option>`).join('')}</select></label>
       <label class="f">累積GPA<input name="gpa" inputmode="decimal" value="${esc(p.gpa)}" placeholder="例 3.2"></label>
       <label class="f">都道府県（在住・在学）<input name="pref" value="${esc(p.pref)}" placeholder="例 東京都"></label>
       <label class="note"><input type="checkbox" data-act="showno" ${UI.showNo ? 'checked' : ''} style="min-height:auto"> 対象外・募集終了も表示</label>
@@ -257,7 +257,7 @@ function vSchol() {
       <div class="meta"><span class="st ${elb[el.state][1]}">${elb[el.state][0]}</span>${badge(s.status)}<span>${esc(s.type)}</span>${mineChip('s:' + s.id)}</div>
       <dl><dt>募集期間</dt><dd>${esc(L.fmtRange({ start: s.applyStart, end: s.applyEnd }))} <b class="${x.phase === 'open' || x.phase === 'urgent' ? 'flag' : ''}">${x.phase === 'past' ? '終了' : esc(L.leftLabel(x))}</b></dd>
         <dt>実施</dt><dd>${esc(s.provider)}</dd><dt>金額</dt><dd>${esc(s.amount)}</dd>
-        <dt>応募の流れ</dt><dd>${esc(s.route)}</dd><dt>対象学年</dt><dd>${esc(s.grades.join('・'))}年（${esc(L.fmt(s.gradeAt))}時点）</dd>
+        <dt>応募の流れ</dt><dd>${esc(s.route)}</dd><dt>対象学年</dt><dd>${esc(s.grades.map(L.gradeLabel).join('・'))}（${esc(L.fmt(s.gradeAt))}時点）</dd>
         <dt>条件</dt><dd><ul>${s.conditions.map(c => `<li>${esc(c)}</li>`).join('')}${s.incomeNote ? `<li>${esc(s.incomeNote)}</li>` : ''}</ul></dd>
         <dt>併用</dt><dd>${esc(s.concurrent)}</dd>
         ${el.why.length ? `<dt>判定の理由</dt><dd>${el.why.map(esc).join('<br>')}</dd>` : ''}
