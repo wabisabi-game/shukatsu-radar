@@ -11,7 +11,7 @@
 1. `public/data/` の全ファイルと `profile.json` を読む。今日の日付を `date +%F`（Asia/Tokyo）で確かめる。
 2. **ルール・制度の確認**：「就活ルール 2029年卒」「就職・採用活動日程 関係省庁連絡会議」などで検索し、正式発表や変更があれば
    `rule-*` の予定を更新する（正式発表なら政府・内閣官房・経団連などの一次資料を出典にして `status: "confirmed"`）。
-3. **企業の確認（1回に15社まで）**：技術系（研究開発・設計・生産技術）の募集を必ず確かめる。`watchlist.json` から `lastChecked` が古い順（null が最優先）に選ぶ。各社について
+3. **企業の確認（毎回かならず15社。早く終わらせない）**：技術系（研究開発・設計・生産技術）の募集を必ず確かめる。`watchlist.json` から `lastChecked` が古い順（null が最優先）に選ぶ。各社について
    「<社名> 2029年卒 インターン」「<社名> 29卒 募集」「<社名> 新卒採用 インターンシップ」などで検索し、
    **企業の公式採用ページ**を最優先で確かめる。見つかった募集・説明会・選考は、予定として `events.json` に追加・更新する。
    確認した会社は、何も見つからなくても `lastChecked` を今日にする。
@@ -30,6 +30,9 @@
    `meta.json` の `lastRun` を今日に、`runBy` を `"scheduled-collector"` にする。
 9. `git add public/data && git commit -m "data: 定期収集 YYYY-MM-DD" && git push origin main`。
    push が拒否されたら `git pull --rebase origin main` してから、もう一度 validate して push する。
+
+WebFetch で開けないサイト（ネットワーク許可の外）があっても止まらず、WebSearch の結果で確かめられる範囲を `reported` か `estimated` で反映し、
+最後のメッセージに開けなかったドメインを並べる。手順2〜6を省かず、1回の実行で少なくとも20回は検索すること。
 
 何も変わらなかった回も、`lastChecked`・`changelog`（「変更なし」と書く）・`meta.lastRun` は更新して push する。
 これで持ち主は「収集が止まっていない」ことを確かめられます。
