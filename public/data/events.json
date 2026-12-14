@@ -24,8 +24,8 @@
   "skills": [],
   "url": "https://news.yahoo.co.jp/expert/articles/b67d8864bdaf89c43e76a82f547248458f09d344",
   "source": "Yahoo!ニュース エキスパート",
-  "note": "報道では『近く開く会議で示す』。2026年12月14日時点で内閣官房・厚労省の公式資料に29卒分は見つからず未確認（直近の公表は27卒分＝令和7年12月26日付）。発表されたら公式資料で更新する。 2026-12-14再確認：内閣官房・厚労省の公式資料に29卒分は引き続き見つからない（直近の関係省庁連絡会議決定は令和7年12月26日付が最新）。",
-  "verifiedAt": "2026-12-14",
+  "note": "報道では『近く開く会議で示す』。2026年12月14日時点で内閣官房・厚労省の公式資料に29卒分は見つからず未確認（直近の公表は27卒分＝令和7年12月26日付）。発表されたら公式資料で更新する。 2026-12-14再確認：内閣官房・厚労省の公式資料に29卒分は引き続き見つからない（直近の関係省庁連絡会議決定は令和7年12月26日付が最新）。 2026-12-15再確認：検索でも29卒分の政府決定は見つからない。",
+  "verifiedAt": "2026-12-15",
   "addedAt": "2026-12-13"
  },
  {
@@ -991,5 +991,153 @@
   "start": "2027-11",
   "deadline": "2027-10",
   "status": "estimated"
+ },
+ {
+  "kind": "event",
+  "skills": [],
+  "verifiedAt": "2026-12-15",
+  "addedAt": "2026-12-15",
+  "id": "amazon-festival-29",
+  "title": "Amazon/AWS Japan Internship Festival（29卒向け・オンライン）",
+  "org": "Amazon",
+  "industries": [
+   "tech"
+  ],
+  "start": "2026-12-21",
+  "status": "reported",
+  "url": "https://www.amazon.jobs/content/jp/career-programs/university/internships-for-students",
+  "source": "Amazon採用ページの検索結果（本体は移転先で「Coming Soon」表示のみ）",
+  "note": "検索結果の要約では、12/21 16:00〜18:00にオンライン開催、参加申込は12/10締切（済）。対面は12/20（抽選）。公式ページで日付は確認できず要確認。"
+ },
+ {
+  "kind": "intern",
+  "skills": [
+   "coding",
+   "interview",
+   "english"
+  ],
+  "verifiedAt": "2026-12-15",
+  "addedAt": "2026-12-15",
+  "id": "amazon-sde-intern-29",
+  "title": "Amazon SDE インターン（Class of 2028 & 2029）",
+  "org": "Amazon",
+  "industries": [
+   "tech"
+  ],
+  "start": "2027-06",
+  "status": "estimated",
+  "url": "https://www.amazon.jobs/en/jobs/10503558/class-of-2028-2029-internship-software-development-engineers-amazon-international-stores",
+  "source": "Amazon.jobs（検索結果で掲載を確認。ページ本体は移転先へリダイレクトされ未取得）",
+  "note": "「Class of 2028 & 2029」対象の掲載あり。締切・実施時期は未確認で、開始月は仮置き。要確認。"
+ },
+ {
+  "kind": "intern",
+  "skills": [
+   "interview",
+   "english",
+   "selfanalysis"
+  ],
+  "verifiedAt": "2026-12-15",
+  "addedAt": "2026-12-15",
+  "id": "jpm-summer-29-watch",
+  "title": "JPモルガン サマーワークショップ・本選考（29卒向けは未公開）",
+  "org": "JPモルガン",
+  "industries": [
+   "finance"
+  ],
+  "start": "2027-08",
+  "end": "2027-09",
+  "status": "estimated",
+  "url": "",
+  "source": "外資就活ドットコムの募集掲載（検索結果）",
+  "note": "28卒の実績（サマーワークショップ2026年8〜9月、本選考の部門別締切は2026年10月下旬〜11月末）からの推定。29卒向けは未公開。公式は未確認。"
+ },
+ {
+  "kind": "intern",
+  "skills": [
+   "coding",
+   "interview",
+   "english"
+  ],
+  "verifiedAt": "2026-12-15",
+  "addedAt": "2026-12-15",
+  "id": "microsoft-intern-29-watch",
+  "title": "日本マイクロソフト インターン（29卒向けは未公開）",
+  "org": "Microsoft",
+  "industries": [
+   "tech"
+  ],
+  "start": "2027-02",
+  "end": "2027-03",
+  "status": "estimated",
+  "url": "https://www.microsoft.com/ja-jp/mscorp/college/mskk-internship-in-detail.aspx",
+  "source": "日本マイクロソフト 公式（2028年卒向けページ）",
+  "note": "公式ページで確認した2028年卒向けの実績（1次応募2026/2/12〜2/27、2次2026/3/6〜3/27）からの推定。29卒向けは未公開。"
+ },
+ {
+  "kind": "intern",
+  "skills": [
+   "coding",
+   "research",
+   "interview"
+  ],
+  "verifiedAt": "2026-12-15",
+  "addedAt": "2026-12-15",
+  "id": "pfn-intern-29-watch",
+  "title": "Preferred Networks サマーインターン（29卒向けは未公開）",
+  "org": "Preferred Networks",
+  "industries": [
+   "tech"
+  ],
+  "start": "2027-04",
+  "end": "2027-09",
+  "status": "estimated",
+  "url": "https://www.preferred.jp/ja/careers/internship",
+  "source": "PFN 公式（2026年インターンのページ）",
+  "note": "公式ページで確認した2026年インターンの応募締切（2026/4/19）からの推定。29卒向けは未公開。新卒は別途事前登録の案内あり（検索結果）。"
+ },
+ {
+  "kind": "intern",
+  "skills": [
+   "coding",
+   "interview"
+  ],
+  "verifiedAt": "2026-12-15",
+  "addedAt": "2026-12-15",
+  "id": "mercari-intern-29-watch",
+  "title": "メルカリ エンジニア向けインターン（29卒向けは未公開）",
+  "org": "メルカリ",
+  "industries": [
+   "tech"
+  ],
+  "start": "2027-07",
+  "end": "2027-10",
+  "status": "estimated",
+  "url": "",
+  "source": "外資就活ドットコムの募集掲載（検索結果。公式ページは本文に募集なし）",
+  "note": "28卒向けの実績（就業型インターン締切2026/7/31、11日間インターンは締切10/29）からの推定。29卒向けは未公開。"
+ },
+ {
+  "kind": "intern",
+  "skills": [
+   "webtest",
+   "interview",
+   "coding"
+  ],
+  "verifiedAt": "2026-12-15",
+  "addedAt": "2026-12-15",
+  "id": "accenture-intern-29-watch",
+  "title": "アクセンチュア 夏のインターン（エンジニア塾・AIアーキテクト等、29卒向けは未公開）",
+  "org": "アクセンチュア",
+  "industries": [
+   "consulting",
+   "tech"
+  ],
+  "start": "2027-08",
+  "end": "2027-09",
+  "status": "estimated",
+  "url": "https://www.accenture.com/jp-ja/careers/life-at-accenture/internships-students",
+  "source": "アクセンチュア 公式（2026年度プログラムのページ）",
+  "note": "公式ページで確認した2026年度の実績（ES締切6/5、適性検査6/11、実施8〜9月）からの推定。29卒向けは未公開。"
  }
 ]

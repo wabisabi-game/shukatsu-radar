@@ -88,5 +88,22 @@
    "nitori-grad",
    "gs-academia"
   ]
+ },
+ {
+  "date": "2026-12-15",
+  "summary": "技術・IT・外資・商社・不動産の15社を確認。29卒向けの正式な募集は見つからず、Amazon（2028・2029卒対象のSDEインターン掲載と12/21のオンラインイベント）を追加、ほか5社は28卒実績からの推定を追加。就活ルール29卒分は公式資料で未確認のまま。",
+  "added": [
+   "amazon-festival-29",
+   "amazon-sde-intern-29",
+   "jpm-summer-29-watch",
+   "microsoft-intern-29-watch",
+   "pfn-intern-29-watch",
+   "mercari-intern-29-watch",
+   "accenture-intern-29-watch"
+  ],
+  "updated": [
+   "rule-29-official",
+   "keyence-master"
+  ]
  }
 ]

@@ -143,7 +143,7 @@
     "aliases": [
      "Accenture"
     ],
-    "lastChecked": null
+    "lastChecked": "2026-12-15"
    },
    {
     "name": "デロイト トーマツ コンサルティング",
@@ -151,7 +151,7 @@
      "デロイト",
      "DTC"
     ],
-    "lastChecked": null
+    "lastChecked": "2026-12-15"
    },
    {
     "name": "KPMGコンサルティング",
@@ -213,14 +213,14 @@
      "MS",
      "モルガン・スタンレーMUFG証券"
     ],
-    "lastChecked": null
+    "lastChecked": "2026-12-15"
    },
    {
     "name": "JPモルガン",
     "aliases": [
      "J.P.モルガン"
     ],
-    "lastChecked": null
+    "lastChecked": "2026-12-15"
    },
    {
     "name": "バンク・オブ・アメリカ",
@@ -297,24 +297,24 @@
      "アマゾン",
      "AWS"
     ],
-    "lastChecked": null
+    "lastChecked": "2026-12-15"
    },
    {
     "name": "Microsoft",
     "aliases": [
      "マイクロソフト"
     ],
-    "lastChecked": null
+    "lastChecked": "2026-12-15"
    },
    {
     "name": "メルカリ",
     "aliases": [],
-    "lastChecked": null
+    "lastChecked": "2026-12-15"
    },
    {
     "name": "LINEヤフー",
     "aliases": [],
-    "lastChecked": null
+    "lastChecked": "2026-12-15"
    },
    {
     "name": "サイバーエージェント",
@@ -345,19 +345,19 @@
     "aliases": [
      "ソニー"
     ],
-    "lastChecked": null
+    "lastChecked": "2026-12-15"
    },
    {
     "name": "Preferred Networks",
     "aliases": [
      "PFN"
     ],
-    "lastChecked": null
+    "lastChecked": "2026-12-15"
    },
    {
     "name": "NTTデータ",
     "aliases": [],
-    "lastChecked": null
+    "lastChecked": "2026-12-15"
    }
   ]
  },
@@ -394,12 +394,12 @@
    {
     "name": "豊田通商",
     "aliases": [],
-    "lastChecked": null
+    "lastChecked": "2026-12-15"
    },
    {
     "name": "双日",
     "aliases": [],
-    "lastChecked": null
+    "lastChecked": "2026-12-15"
    }
   ]
  },
@@ -419,7 +419,7 @@
    {
     "name": "住友不動産",
     "aliases": [],
-    "lastChecked": null
+    "lastChecked": "2026-12-15"
    },
    {
     "name": "東急不動産",
@@ -560,7 +560,7 @@
    {
     "name": "キーエンス",
     "aliases": [],
-    "lastChecked": null
+    "lastChecked": "2026-12-15"
    }
   ]
  }
