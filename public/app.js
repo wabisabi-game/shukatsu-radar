@@ -177,49 +177,77 @@ function vCal() {
 
 /* ---------- ロードマップ ---------- */
 function vRoad() {
-  const a = L.first('2026-12'), b = L.last('2029-03'), tot = L.days(a, b), td = TD();
-  const pct = d => Math.max(0, Math.min(100, (L.days(a, d) / tot) * 100));
-  const ev = all().filter(e => L.span(e));
-  const ticks = [];
-  for (let d = new Date(a); d <= b; d.setMonth(d.getMonth() + 1)) if (d.getMonth() % 3 === 0) ticks.push(new Date(d));
-  const lanes = [['', '全業界共通'], ...D.profile.industries.map(i => [i, indName(i)])];
-  const bar = e => {
-    const s = L.span(e), x = L.timing(e, T());
-    return `<div class="lane-row" data-open="${esc(e.id)}" tabindex="0"><div class="lb" title="${esc(e.title)}">${esc(e.title)}</div>
-      <div class="tr"><div class="bx ${esc(e.status)} ${x.phase === 'open' || x.phase === 'urgent' ? 'hot' : ''}" style="left:${pct(s.from)}%;width:${Math.max(0.6, pct(L.addDays(s.to, 1)) - pct(s.from))}%"></div><div class="nowline" style="left:${pct(td)}%"></div></div></div>`;
+  const td = TD(), t = T(), mine = new Set(D.profile.industries);
+  const ind = Object.fromEntries(D.profile.industries.map(i => [i, indName(i)]));
+  const ev = filtered(all()).filter(e => L.span(e) && (!e.industries?.length || e.industries.some(i => mine.has(i))))
+    .sort((p, q) => L.span(p).from - L.span(q).from || L.byAction(p, q));
+  const m0 = new Date(td.getFullYear(), td.getMonth(), 1);
+  const ym = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  // 今月より前に始まって、まだ続いているものは今月にまとめる
+  const key = e => { const s = L.span(e); return s.from < m0 ? (s.to >= td ? ym(m0) : 'past') : ym(s.from); };
+  const groups = new Map();
+  for (const e of ev) { const k = key(e); if (k === 'past' && !UI.roadPast) continue; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(e); }
+  if (!groups.has(ym(m0))) groups.set(ym(m0), []);
+  const keys = [...groups.keys()].sort((p, q) => (p === 'past' ? -1 : q === 'past' ? 1 : p < q ? -1 : 1));
+  const nPast = ev.filter(e => key(e) === 'past').length;
+  let lastY = '';
+  const item = e => {
+    const x = L.timing(e, t), hot = x.phase === 'open' || x.phase === 'urgent', a = L.actionDate(e);
+    return `<li class="ri ${hot ? 'hot' : ''} ${x.phase === 'past' ? 'gone' : ''}" data-open="${esc(e.id)}" tabindex="0">
+      <div class="ttl">${esc(e.title)}</div>
+      <div class="meta"><span>${esc([e.start || e.end ? L.fmtRange(e) : '', e.deadline ? `締切 ${L.fmt(e.deadline)}` : ''].filter(Boolean).join('・'))}</span><span>${esc(L.KINDS[e.kind] || '')}</span><span>${esc(tags(e.industries))}</span>${badge(e.status)}${mineChip(e.id)}</div>
+      ${a && x.phase !== 'past' ? `<span class="left ${x.phase}">${esc(L.leftLabel(x))}</span>` : ''}</li>`;
   };
   return `<section class="sec"><h2>2029年3月の卒業までの道のり</h2>
-    <p class="note">黒は公式発表・報道、斜線は前年実績からの推定、朱色は今まさに動いているもの。行を押すと詳細を開きます。</p>
-    <div class="scroll"><div class="road">
-      <div class="axis"><div></div><div class="t">${ticks.map(d => `<span class="tick ${d.getMonth() === 0 ? 'y' : ''}" style="left:${pct(d)}%">${d.getMonth() === 0 ? d.getFullYear() + '年' : d.getMonth() + 1 + '月'}</span>`).join('')}<div class="nowline" style="left:${pct(td)}%"></div></div></div>
-      ${lanes.map(([k, name]) => {
-        const list = ev.filter(e => (k ? e.industries?.includes(k) : !e.industries?.length)).sort((p, q) => L.span(p).from - L.span(q).from);
-        return list.length ? `<div class="lane-h">${esc(name)}</div>${list.map(bar).join('')}` : '';
-      }).join('')}
-    </div></div></section>`;
+    <p class="note">上から下へ時間が進みます。選んでいる業界の予定と全業界共通の予定を、始まる月ごとにまとめています。朱色は今まさに受付中のもの。押すと詳細を開きます。</p>
+    ${chips(ind, UI.ind, 'ind')}${chips(L.KINDS, UI.kind, 'kind')}
+    <div class="bar-ctl"><label class="note"><input type="checkbox" data-act="roadpast" ${UI.roadPast ? 'checked' : ''} style="min-height:auto"> 終わった予定も表示（${nPast}件）</label>
+      <label class="note"><input type="checkbox" data-act="showdone" ${UI.showDone ? 'checked' : ''} style="min-height:auto"> 応募済・対象外にしたものも表示</label></div>
+    <ol class="tl">${keys.map(k => {
+      const list = groups.get(k);
+      if (k === 'past') return `<li class="tl-m done"><h3>終わった予定</h3><ul class="ris">${list.map(item).join('')}</ul></li>`;
+      const [y, m] = k.split('-'), now = k === ym(m0);
+      const yr = y !== lastY ? `<li class="tl-y">${y}年</li>` : '';
+      lastY = y;
+      return `${yr}<li class="tl-m ${now ? 'now' : ''}"><h3>${+m}月${now ? `<em>今月・今日は${td.getDate()}日</em>` : ''}</h3>
+        ${list.length ? `<ul class="ris">${list.map(item).join('')}</ul>` : '<p class="note">今月から始まる予定はありません。</p>'}</li>`;
+    }).join('')}<li class="tl-y end">2029年3月 修了</li></ol></section>`;
 }
 
 /* ---------- スキル ---------- */
+const SK_GROUPS = [['今すぐ取りかかる', p => p.state === 'late' || p.state === 'now'], ['これから', p => p.state === 'later'], ['必要になる予定が未登録', p => p.state === 'none']];
+const skState = p => (p.state === 'late' ? `${-p.lead}日遅れ` : p.state === 'now' ? `あと${p.lead}日で開始` : p.state === 'later' ? `${L.fmtShort(L.ymd(p.startBy))}から` : '時期未定');
 function vSkills() {
   const plan = L.skillPlan(D.skills, all(), T());
-  const label = { late: 'もう始めどきを過ぎています', now: '2週間以内に始める', later: 'まだ先', none: '必要になる予定が未登録' };
   return `<section class="sec"><h2>どのスキルが、いつの、何に必要か</h2>
-    <p class="note">「開始の目安」は、そのスキルが最初に必要になる予定の日から、準備期間を逆算した日です。</p>
-    <div class="cards">${plan.map(p => {
-      const s = p.skill, v = S.data.skill[s.id] ?? 0;
-      return `<article class="card ${p.state === 'late' || p.state === 'now' ? 'late' : ''}">
-        <h3>${esc(s.name)}</h3>
-        <span class="${p.state === 'late' || p.state === 'now' ? 'flag' : 'note'}">${label[p.state]}${p.state === 'late' ? `（${-p.lead}日遅れ）` : p.state === 'now' ? `（あと${p.lead}日）` : ''}</span>
-        <dl><dt>目標</dt><dd>${esc(s.target)}</dd>
-          <dt>いつまでに</dt><dd>${p.need ? `${esc(L.fmt(L.ymd(p.need)))}　<a href="#" data-open="${esc(p.next.id)}">${esc(p.next.title)}</a>` : '—'}</dd>
-          <dt>開始の目安</dt><dd>${p.startBy ? esc(L.fmt(L.ymd(p.startBy))) : '—'}（準備に${s.prepWeeks}週間）</dd>
-          <dt>なぜ必要か</dt><dd>${esc(s.why)}</dd>
-          <dt>進め方</dt><dd>${esc(s.how)}</dd>
-          ${s.resources?.length ? `<dt>リンク</dt><dd>${s.resources.map(r => link(r.url, r.label)).join('<br>')}</dd>` : ''}
-          ${p.linked.length > 1 ? `<dt>必要な予定</dt><dd>${p.linked.length}件（${p.linked.slice(0, 4).map(e => esc(e.title)).join('、')}${p.linked.length > 4 ? ' ほか' : ''}）</dd>` : ''}</dl>
-        <label class="prog">進み具合<input type="range" min="0" max="100" step="10" value="${+v}" data-skill="${esc(s.id)}" aria-label="${esc(s.name)}の進み具合"><output>${+v}%</output></label>
-      </article>`;
-    }).join('')}</div></section>`;
+    <p class="note">押すと、目標・期限・進め方が開きます。「開始の目安」は、そのスキルが最初に必要になる予定から準備期間を逆算した日です。</p>
+    ${SK_GROUPS.map(([h, f]) => {
+      const list = plan.filter(f);
+      return list.length ? `<div class="head"><h2>${esc(h)}</h2><span class="count">${list.length}</span></div>
+        <div class="sks">${list.map(p => {
+          const s = p.skill, v = +(S.data.skill[s.id] ?? 0), hot = p.state === 'late' || p.state === 'now';
+          return `<button class="sk ${hot ? 'hot' : ''}" data-skill-open="${esc(s.id)}" aria-haspopup="dialog"><b>${esc(s.short || s.name)}</b><span>${esc(skState(p))}</span><i class="pb" aria-label="進み具合 ${v}%"><i style="width:${v}%"></i></i></button>`;
+        }).join('')}</div>` : '';
+    }).join('')}</section>`;
+}
+function openSkill(id) {
+  const p = L.skillPlan(D.skills, all(), T()).find(x => x.skill.id === id);
+  if (!p) return;
+  const s = p.skill, v = +(S.data.skill[s.id] ?? 0), hot = p.state === 'late' || p.state === 'now';
+  const label = { late: 'もう始めどきを過ぎています', now: '2週間以内に始める', later: 'まだ先', none: '必要になる予定が未登録' };
+  $('#d-body').innerHTML = `<button class="btn sm d-close" data-act="close">閉じる</button>
+    <h3 id="d-title">${esc(s.name)}</h3>
+    <span class="${hot ? 'flag' : 'note'}">${label[p.state]}${p.state === 'late' ? `（${-p.lead}日遅れ）` : p.state === 'now' ? `（あと${p.lead}日）` : ''}</span>
+    <div class="card"><dl><dt>目標</dt><dd>${esc(s.target)}</dd>
+      <dt>いつまでに</dt><dd>${p.need ? `${esc(L.fmt(L.ymd(p.need)))}　<a href="#" data-open="${esc(p.next.id)}">${esc(p.next.title)}</a>` : '—'}</dd>
+      <dt>開始の目安</dt><dd>${p.startBy ? esc(L.fmt(L.ymd(p.startBy))) : '—'}（準備に${s.prepWeeks}週間）</dd>
+      <dt>なぜ必要か</dt><dd>${esc(s.why)}</dd>
+      <dt>進め方</dt><dd>${esc(s.how)}</dd>
+      ${s.resources?.length ? `<dt>リンク</dt><dd>${s.resources.map(r => link(r.url, r.label)).join('<br>')}</dd>` : ''}
+      ${p.linked.length ? `<dt>必要な予定</dt><dd><ul class="plain">${p.linked.slice(0, 8).map(e => `<li><a href="#" data-open="${esc(e.id)}">${esc(e.title)}</a></li>`).join('')}${p.linked.length > 8 ? `<li class="note">ほか${p.linked.length - 8}件</li>` : ''}</ul></dd>` : ''}</dl></div>
+    <label class="prog">進み具合<input type="range" min="0" max="100" step="10" value="${v}" data-skill="${esc(s.id)}" aria-label="${esc(s.name)}の進み具合"><output>${v}%</output></label>`;
+  const dlg = $('#detail');
+  if (!dlg.open) dlg.showModal();
 }
 
 /* ---------- コミュニティ ---------- */
@@ -409,12 +437,17 @@ const VIEWS = { today: ['今やること', vToday], calendar: ['カレンダー'
 function render() {
   const k = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'today';
   $('#tabs').innerHTML = Object.entries(VIEWS).map(([id, [n]]) => `<a href="#${id}" ${id === k ? 'aria-current="page"' : ''}>${n}</a>`).join('');
-  $('#tabs [aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
-  const y = scrollY;
+  // 再描画しても、縦の位置と横スクロールする行（絞り込みなど）の位置はそのままにする
+  const y = scrollY, keep = [...document.querySelectorAll('#view .chips[role=group], #view .scroll')].map(el => el.scrollLeft);
   $('#view').innerHTML = VIEWS[k][1]();
+  document.querySelectorAll('#view .chips[role=group], #view .scroll').forEach((el, i) => { el.scrollLeft = keep[i] || 0; });
   scrollTo(0, y);
 }
-addEventListener('hashchange', () => { render(); scrollTo(0, 0); });
+function centerTab() {
+  const tabs = $('#tabs'), a = $('#tabs [aria-current]');
+  if (a) tabs.scrollLeft = a.offsetLeft - (tabs.clientWidth - a.offsetWidth) / 2;
+}
+addEventListener('hashchange', () => { render(); centerTab(); scrollTo(0, 0); });
 
 function downloadICS() {
   const blob = new Blob([L.toICS(filtered(all()))], { type: 'text/calendar;charset=utf-8' });
@@ -433,6 +466,8 @@ document.addEventListener('click', ev => {
   if (ti) { const g = UI.tg, k = ti.dataset.tgInd; g.industries = g.industries.includes(k) ? g.industries.filter(x => x !== k) : [...g.industries, k]; g.msg = ''; return render(); }
   const tt = ev.target.closest('[data-tg-tag]');
   if (tt) { UI.tg.tag = tt.dataset.tgTag; return render(); }
+  const sko = ev.target.closest('[data-skill-open]');
+  if (sko) return openSkill(sko.dataset.skillOpen);
   const c = ev.target.closest('[data-chip]');
   if (c) { const set = c.dataset.chip === 'ind' ? UI.ind : UI.kind; set.has(c.dataset.k) ? set.delete(c.dataset.k) : set.add(c.dataset.k); return render(); }
   const a = ev.target.closest('[data-act]');
@@ -470,6 +505,7 @@ document.addEventListener('change', ev => {
   const t = ev.target;
   if (t.dataset.status) { S.data.status[t.dataset.status] = t.value; save(); if (!$('#detail').open) render(); }
   else if (t.dataset.act === 'showdone') { UI.showDone = t.checked; render(); }
+  else if (t.dataset.act === 'roadpast') { UI.roadPast = t.checked; render(); }
   else if (t.dataset.act === 'showno') { UI.showNo = t.checked; render(); }
   else if (t.form?.id === 'proff') { S.data.profile[t.name] = t.value.trim(); save(); render(); }
   else if (t.dataset.tgCo !== undefined) {
@@ -486,6 +522,7 @@ document.addEventListener('input', ev => {
   if (t.id === 'tg-q') { UI.tg.q = t.value; render(); const i = $('#tg-q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); return; }
   if (t.dataset.note !== undefined) { S.data.notes[t.dataset.note] = t.value; save(); }
   if (t.dataset.skill) t.nextElementSibling.textContent = t.value + '%';
+  if (t.dataset.skill) { const b = document.querySelector(`[data-skill-open="${CSS.escape(t.dataset.skill)}"] .pb i`); if (b) b.style.width = t.value + '%'; }
 });
 document.addEventListener('submit', ev => {
   if (ev.target.id === 'tg-add' || ev.target.id === 'tg-addcm') {

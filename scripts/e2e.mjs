@@ -30,6 +30,28 @@ try {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true });
   const page = await ctx.newPage();
   page.on('pageerror', e => problems.push(`ops: pageerror ${e.message}`));
+  // 絞り込みを押しても、縦と横のスクロール位置が戻らない
+  await page.goto(base + '#calendar'); await page.waitForSelector('.cal');
+  await page.evaluate(() => { scrollTo(0, 300); document.querySelector('.chips[role=group]').scrollLeft = 150; });
+  await page.evaluate(() => document.querySelectorAll('.chips[role=group] .chip')[4].click());
+  await page.waitForTimeout(200);
+  const pos = await page.evaluate(() => [scrollY, document.querySelector('.chips[role=group]').scrollLeft]);
+  if (pos[0] !== 300 || pos[1] < 140) problems.push(`ops: 絞り込みでスクロールが戻る ${pos}`);
+  await page.evaluate(() => document.querySelectorAll('.chips[role=group] .chip')[4].click());
+  // ロードマップは縦のタイムライン、スキルはタイルから詳細が開く
+  await page.goto(base + '#roadmap'); await page.waitForSelector('.tl .ri');
+  if (await page.locator('.road, .lane-row').count()) problems.push('ops: ロードマップが横向きのまま');
+  if (!(await page.locator('.tl-m.now').count())) problems.push('ops: ロードマップに今月がない');
+  await page.goto(base + '#skills'); await page.waitForSelector('.sk');
+  await page.click('.sk');
+  await page.waitForSelector('dialog[open] [data-skill]');
+  await page.screenshot({ path: 'e2e-out/phone-skill-detail.png' });
+  await page.fill('dialog [data-skill]', '40').catch(() => {});
+  await page.evaluate(() => { const r = document.querySelector('dialog [data-skill]'); r.value = '40'; r.dispatchEvent(new Event('input', { bubbles: true })); r.dispatchEvent(new Event('change', { bubbles: true })); });
+  const w = await page.evaluate(() => document.querySelector('.sk .pb i').style.width);
+  if (w !== '40%') problems.push('ops: スキルの進み具合がタイルに出ない ' + w);
+  await page.click('dialog [data-act=close]');
+  await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('shukatsu-radar-state')); s.data.skill = {}; localStorage.setItem('shukatsu-radar-state', JSON.stringify(s)); });
   await page.goto(base + '#today');
   await page.waitForSelector('.row[data-open]');
   await page.click('.row[data-open]');
