@@ -2,7 +2,7 @@
 // 画面のファイルはキャッシュ優先＋裏で更新（オフラインでも起動できる）。
 // data/*.json は新しさが大事なので、ネット優先で、つながらないときだけキャッシュを使う。
 // 自分の進捗（localStorage）はここでは扱わない。
-const CACHE = 'shukatsu-radar-v1';
+const CACHE = 'shukatsu-radar-v2';
 const SHELL = ['./', './index.html', './app.js', './logic.js', './style.css', './manifest.webmanifest', './icon.svg', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

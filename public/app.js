@@ -84,12 +84,13 @@ const PHASES = [
   { l: '内定〜卒業', s: '2028-07', e: '2029-03', d: '' }
 ];
 function phaseBar() {
-  const a = L.first(PHASES[0].s), b = L.last(PHASES.at(-1).e), tot = L.days(a, b), td = TD();
-  const pct = d => Math.max(0, Math.min(100, (L.days(a, d) / tot) * 100));
-  return `<div class="phase" aria-label="2026年12月から2029年3月までの段階"><div class="bar">${PHASES.map(p => {
+  const td = TD();
+  const per = p => { const [y1, m1] = p.s.split('-'), [y2, m2] = p.e.split('-'); return `${y1.slice(2)}年${+m1}月–${y1 === y2 ? '' : y2.slice(2) + '年'}${+m2}月`; };
+  return `<ol class="steps" aria-label="2026年12月から2029年3月までの段階">${PHASES.map(p => {
     const s = L.first(p.s), e = L.last(p.e), cls = td > e ? 'done' : td >= s ? 'now' : '';
-    return `<div class="seg ${cls}" style="width:${pct(e) - pct(s) + 0.0001}%">${esc(p.l)}<span>${esc(p.d)}</span></div>`;
-  }).join('')}</div><div class="pin" style="left:calc(16px + (100% - 32px) * ${pct(td) / 100})"></div></div>`;
+    const pr = cls === 'now' ? Math.round((L.days(s, td) / L.days(s, e)) * 100) : 0;
+    return `<li class="${cls}"><span class="per">${per(p)}</span><b>${esc(p.l)}${cls === 'now' ? '<em>いまここ</em>' : ''}</b>${p.d ? `<span class="d">${esc(p.d)}</span>` : ''}${cls === 'now' ? `<i style="--p:${pr}%"></i>` : ''}</li>`;
+  }).join('')}</ol>`;
 }
 function vToday() {
   const t = T(), td = TD(), ev = all();
@@ -108,7 +109,7 @@ function vToday() {
     <div><h1>日系大手の本選考開始まで</h1>
       <span class="big">${left ?? '—'}<small>日</small></span>
       <p>新ルール案では2028年3月に始まります（報道段階で、正式決定はまだ）。外資・ITのサマー選考はその1年前、2027年春に始まります。</p></div>
-    ${phaseBar()}
+    <div><h2 class="lbl">卒業までの段階</h2>${phaseBar()}</div>
   </section>
   <div class="grid2">
     <section class="sec"><div class="head"><h2>30日以内に動くこと</h2><span class="count">${act.length}</span></div>
@@ -408,6 +409,7 @@ const VIEWS = { today: ['今やること', vToday], calendar: ['カレンダー'
 function render() {
   const k = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'today';
   $('#tabs').innerHTML = Object.entries(VIEWS).map(([id, [n]]) => `<a href="#${id}" ${id === k ? 'aria-current="page"' : ''}>${n}</a>`).join('');
+  $('#tabs [aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
   const y = scrollY;
   $('#view').innerHTML = VIEWS[k][1]();
   scrollTo(0, y);
