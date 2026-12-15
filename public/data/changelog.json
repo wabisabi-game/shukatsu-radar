@@ -105,5 +105,17 @@
    "rule-29-official",
    "keyence-master"
   ]
+ },
+ {
+  "date": "2026-12-16",
+  "summary": "コンサル・金融・IT・不動産の15社を確認。29卒向けの公式な募集日程は見つからず、楽天・野村證券・ローランド・ベルガーの推定予定を追加。就活ルール29卒分は公式資料で未確認のまま。奨学金は新規の修士向け給付型は見つからず変更なし。",
+  "added": [
+   "rakuten-engineer-intern-29-watch",
+   "nomura-it-workshop-29-watch",
+   "rolandberger-intern-29-watch"
+  ],
+  "updated": [
+   "rule-29-official"
+  ]
  }
 ]
