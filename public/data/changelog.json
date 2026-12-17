@@ -132,5 +132,22 @@
    "keyence-master",
    "gs-academia"
   ]
+ },
+ {
+  "date": "2026-12-18",
+  "summary": "重工・宇宙系12社と日銀・東京海上・JR東海を確認。29卒向けの公式な募集日程はどこも未公開（三菱重工・三菱電機・川崎重工・SUBARU・IHI・JAXAは公式ページで28卒以前の掲載のみと確認）。NEC研究開発・日銀・東京海上・JR東海の推定予定を追加。就活ルール29卒分は12/11の報道のみで正式決定は未確認。キーエンス財団の二次書類締切は12/24。",
+  "added": [
+   "nec-rd-intern-29-watch",
+   "boj-intern-29-watch",
+   "tokio-intern-29-watch",
+   "jr-central-workshop-29-watch"
+  ],
+  "updated": [
+   "rule-29-reform",
+   "rule-29-official",
+   "mhi-intern-29-watch",
+   "keyence-master",
+   "honjo-domestic-grad"
+  ]
  }
 ]
