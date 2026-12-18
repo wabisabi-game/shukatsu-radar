@@ -149,5 +149,22 @@
    "keyence-master",
    "honjo-domestic-grad"
   ]
+ },
+ {
+  "date": "2026-12-19",
+  "summary": "商社・不動産・航空・海運・銀行・トヨタ・Googleの15社を確認。29卒向けの公式な日程はどこも未公開（公式ページは404や日程なしが多い）。丸紅3days・トヨタ技術系WS（実施済み）・三井物産・ANA理系の予定を追加。就活ルール29卒分は正式決定未確認。キーエンス財団の二次書類は12/24。",
+  "added": [
+   "marubeni-3days-29-2026-11",
+   "toyota-chassis-ws-29",
+   "mitsui-bussan-intern-29-watch",
+   "ana-engineer-intern-29-watch"
+  ],
+  "updated": [
+   "rule-29-official",
+   "sumitomo-handson-29",
+   "gs-academia",
+   "alpha-shosha",
+   "keyence-master"
+  ]
  }
 ]
