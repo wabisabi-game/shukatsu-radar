@@ -166,5 +166,19 @@
    "alpha-shosha",
    "keyence-master"
   ]
+ },
+ {
+  "date": "2026-12-20",
+  "summary": "コンサル・外資金融・IT・ソニーなど15社を確認。29卒向けの公式な日程はどこも未公開（ベインの公式ページは28卒向けのみ、アクセンチュアは2026年分が終了）。AmazonのSDEインターンは2028・2029年卒対象で、今回分は締切済みの可能性が高いと更新。トビタテ！留学JAPAN第19期（締切2027/2/25）を奨学金に追加。就活ルール29卒分は正式決定未確認。キーエンス財団の二次書類は12/24。",
+  "added": [
+   "tobitate-new-nihondaihyo-19"
+  ],
+  "updated": [
+   "amazon-sde-intern-29",
+   "rule-29-official",
+   "bain-winter-29-watch",
+   "mercari-intern-29-watch",
+   "keyence-master"
+  ]
  }
 ]
