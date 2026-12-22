@@ -193,7 +193,7 @@
     "aliases": [
      "CDI"
     ],
-    "lastChecked": "2026-12-17"
+    "lastChecked": "2026-12-23"
    }
   ]
  },
@@ -227,35 +227,35 @@
     "aliases": [
      "BofA"
     ],
-    "lastChecked": "2026-12-17"
+    "lastChecked": "2026-12-23"
    },
    {
     "name": "シティグループ",
     "aliases": [
      "シティ"
     ],
-    "lastChecked": "2026-12-17"
+    "lastChecked": "2026-12-23"
    },
    {
     "name": "バークレイズ",
     "aliases": [
      "Barclays"
     ],
-    "lastChecked": "2026-12-17"
+    "lastChecked": "2026-12-23"
    },
    {
     "name": "UBS",
     "aliases": [
      "UBSグループ"
     ],
-    "lastChecked": "2026-12-17"
+    "lastChecked": "2026-12-23"
    },
    {
     "name": "ブラックロック・ジャパン",
     "aliases": [
      "ブラックロック"
     ],
-    "lastChecked": "2026-12-17"
+    "lastChecked": "2026-12-23"
    },
    {
     "name": "野村證券",
@@ -267,17 +267,17 @@
    {
     "name": "みずほ証券",
     "aliases": [],
-    "lastChecked": "2026-12-17"
+    "lastChecked": "2026-12-23"
    },
    {
     "name": "SMBC日興証券",
     "aliases": [],
-    "lastChecked": "2026-12-17"
+    "lastChecked": "2026-12-23"
    },
    {
     "name": "大和証券",
     "aliases": [],
-    "lastChecked": "2026-12-17"
+    "lastChecked": "2026-12-23"
    }
   ]
  },
@@ -326,19 +326,19 @@
     "aliases": [
      "ディー・エヌ・エー"
     ],
-    "lastChecked": "2026-12-16"
+    "lastChecked": "2026-12-23"
    },
    {
     "name": "楽天グループ",
     "aliases": [
      "楽天"
     ],
-    "lastChecked": "2026-12-16"
+    "lastChecked": "2026-12-23"
    },
    {
     "name": "リクルート",
     "aliases": [],
-    "lastChecked": "2026-12-16"
+    "lastChecked": "2026-12-23"
    },
    {
     "name": "ソニーグループ",
@@ -424,17 +424,17 @@
    {
     "name": "東急不動産",
     "aliases": [],
-    "lastChecked": "2026-12-16"
+    "lastChecked": "2026-12-23"
    },
    {
     "name": "野村不動産",
     "aliases": [],
-    "lastChecked": "2026-12-16"
+    "lastChecked": "2026-12-23"
    },
    {
     "name": "森ビル",
     "aliases": [],
-    "lastChecked": "2026-12-17"
+    "lastChecked": "2026-12-23"
    }
   ]
  },
