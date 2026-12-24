@@ -218,5 +218,19 @@
    "honjo-domestic-grad",
    "keyence-master"
   ]
+ },
+ {
+  "date": "2026-12-25",
+  "summary": "【重要】政府が29卒向け就活ガイドラインを12/15に公表（厚労省ページで確認）：採用選考は3年次の3月1日以降、正式内定は4年次の7月1日以降、広報は時期を限定せず。JAXA・川崎重工・日銀・東京海上・JR東海・Google・トヨタ・三井不動産・商社5社・三菱地所・三菱UFJ銀行の15社を確認。29卒向けの公式日程はどこも未公開。",
+  "added": [],
+  "updated": [
+   "rule-29-reform",
+   "rule-29-official",
+   "kawasaki-intern-29-watch",
+   "jaxa-1day-29-watch",
+   "boj-intern-29-watch",
+   "tokio-intern-29-watch",
+   "jr-central-workshop-29-watch"
+  ]
  }
 ]
