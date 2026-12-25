@@ -232,5 +232,23 @@
    "tokio-intern-29-watch",
    "jr-central-workshop-29-watch"
   ]
+ },
+ {
+  "date": "2026-12-26",
+  "summary": "ANA・JAL・日本郵船・商船三井・川崎汽船・コンサル6社・外資金融3社の15社を確認。29卒向けの公式日程はどこも未公開（アクセンチュアは公式ページで28卒向けの案内のみを確認）。就活ルール29卒分は前回確認から変更なし。海外留学支援制度（学位取得型）を奨学金に追加。",
+  "added": [
+   "jasso-kaigai-degree-2027"
+  ],
+  "updated": [
+   "accenture-intern-29-watch",
+   "bain-winter-29-watch",
+   "jpm-summer-29-watch",
+   "nyk-intern-29-watch",
+   "mol-intern-29-watch",
+   "kline-intern-29-watch",
+   "ana-engineer-intern-29-watch",
+   "yoshida-master21",
+   "saneyoshi-nikki"
+  ]
  }
 ]

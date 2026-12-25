@@ -90,7 +90,7 @@
      "マッキンゼー",
      "McKinsey"
     ],
-    "lastChecked": "2026-12-20"
+    "lastChecked": "2026-12-26"
    },
    {
     "name": "ボストン コンサルティング グループ",
@@ -98,7 +98,7 @@
      "BCG",
      "ボストンコンサルティンググループ"
     ],
-    "lastChecked": "2026-12-20"
+    "lastChecked": "2026-12-26"
    },
    {
     "name": "ベイン・アンド・カンパニー",
@@ -106,7 +106,7 @@
      "ベイン",
      "Bain"
     ],
-    "lastChecked": "2026-12-20"
+    "lastChecked": "2026-12-26"
    },
    {
     "name": "A.T. カーニー",
@@ -114,7 +114,7 @@
      "カーニー",
      "Kearney"
     ],
-    "lastChecked": "2026-12-20"
+    "lastChecked": "2026-12-26"
    },
    {
     "name": "PwCコンサルティング（Strategy&）",
@@ -122,7 +122,7 @@
      "Strategy&",
      "PwCコンサルティング"
     ],
-    "lastChecked": "2026-12-20"
+    "lastChecked": "2026-12-26"
    },
    {
     "name": "ローランド・ベルガー",
@@ -143,7 +143,7 @@
     "aliases": [
      "Accenture"
     ],
-    "lastChecked": "2026-12-20"
+    "lastChecked": "2026-12-26"
    },
    {
     "name": "デロイト トーマツ コンサルティング",
@@ -151,7 +151,7 @@
      "デロイト",
      "DTC"
     ],
-    "lastChecked": "2026-12-20"
+    "lastChecked": "2026-12-26"
    },
    {
     "name": "KPMGコンサルティング",
@@ -205,7 +205,7 @@
     "aliases": [
      "GS"
     ],
-    "lastChecked": "2026-12-20"
+    "lastChecked": "2026-12-26"
    },
    {
     "name": "モルガン・スタンレー",
@@ -213,14 +213,14 @@
      "MS",
      "モルガン・スタンレーMUFG証券"
     ],
-    "lastChecked": "2026-12-20"
+    "lastChecked": "2026-12-26"
    },
    {
     "name": "JPモルガン",
     "aliases": [
      "J.P.モルガン"
     ],
-    "lastChecked": "2026-12-20"
+    "lastChecked": "2026-12-26"
    },
    {
     "name": "バンク・オブ・アメリカ",
@@ -447,7 +447,7 @@
      "ANA",
      "全日本空輸"
     ],
-    "lastChecked": "2026-12-19"
+    "lastChecked": "2026-12-26"
    },
    {
     "name": "日本航空(JAL)",
@@ -455,7 +455,7 @@
      "JAL",
      "日本航空"
     ],
-    "lastChecked": "2026-12-19"
+    "lastChecked": "2026-12-26"
    },
    {
     "name": "ジェイエア",
@@ -485,7 +485,7 @@
      "NYK",
      "NYKライン"
     ],
-    "lastChecked": "2026-12-19"
+    "lastChecked": "2026-12-26"
    },
    {
     "name": "商船三井",
@@ -493,7 +493,7 @@
      "MOL",
      "三井O.S.K.ライン"
     ],
-    "lastChecked": "2026-12-19"
+    "lastChecked": "2026-12-26"
    },
    {
     "name": "川崎汽船",
@@ -501,7 +501,7 @@
      "K LINE",
      "“K” LINE"
     ],
-    "lastChecked": "2026-12-19"
+    "lastChecked": "2026-12-26"
    }
   ]
  },
